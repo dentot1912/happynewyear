@@ -1,0 +1,2704 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ada Kejutan Nihh 🤍</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-cream: #fff9d6;
+        --card-bg: #fffdf4;
+        --gold-border: #efd073;
+        --gold-soft: #f5df9c;
+        --gold-main: #d4a12a;
+        --gold-dark: #8e6c1f;
+        --text-sub: #7d6d49;
+        --text-clue: #9a8962;
+        --key-bg: #ffffff;
+        --key-active: #fff1bf;
+        --key-border: #ebd288;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100%;
+        font-family: 'Nunito', sans-serif;
+        background-color: var(--bg-cream);
+        color: var(--gold-dark);
+        overflow: hidden;
+      }
+
+      /* Fullscreen pastel background with decorative ribbons, hearts, dots & flowers */
+      .page {
+        position: relative;
+        width: 100%;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background-color: var(--bg-cream);
+        background-image:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='none'%3E%3Cg transform='translate(28,28) rotate(-14)' opacity='0.52'%3E%3Cpath d='M0 0 C-14 -16 -34 -12 -28 4 C-24 14 -10 10 0 3 Z' fill='%23f7dfa0'/%3E%3Cpath d='M0 0 C14 -16 34 -12 28 4 C24 14 10 10 0 3 Z' fill='%23f7dfa0'/%3E%3Cpath d='M-3 4 L-16 26 L-7 22 L0 6 Z' fill='%23f7dfa0'/%3E%3Cpath d='M3 4 L16 26 L7 22 L0 6 Z' fill='%23f7dfa0'/%3E%3Ccircle cx='0' cy='2' r='4.5' fill='%23efd07b'/%3E%3C/g%3E%3Cg transform='translate(148,136) rotate(16)' opacity='0.48'%3E%3Cpath d='M0 0 C-12 -14 -30 -10 -25 3 C-21 12 -9 9 0 2 Z' fill='%23f9e4ae'/%3E%3Cpath d='M0 0 C12 -14 30 -10 25 3 C21 12 9 9 0 2 Z' fill='%23f9e4ae'/%3E%3Cpath d='M-3 3 L-14 23 L-6 19 L0 5 Z' fill='%23f9e4ae'/%3E%3Cpath d='M3 3 L14 23 L6 19 L0 5 Z' fill='%23f9e4ae'/%3E%3Ccircle cx='0' cy='2' r='4' fill='%23efd07b'/%3E%3C/g%3E%3Cpath transform='translate(116,26) rotate(10) scale(0.9)' d='M0 8 C-6 -4 -18 -2 -18 8 C-18 17 0 26 0 26 C0 26 18 17 18 8 C18 -2 6 -4 0 8 Z' fill='none' stroke='%23e5c46a' stroke-width='1.8' opacity='0.6'/%3E%3Cpath transform='translate(52,146) rotate(-14) scale(0.75)' d='M0 8 C-6 -4 -18 -2 -18 8 C-18 17 0 26 0 26 C0 26 18 17 18 8 C18 -2 6 -4 0 8 Z' fill='none' stroke='%23e5c46a' stroke-width='1.8' opacity='0.58'/%3E%3Cpath transform='translate(184,48) rotate(18) scale(0.55)' d='M0 8 C-6 -4 -18 -2 -18 8 C-18 17 0 26 0 26 C0 26 18 17 18 8 C18 -2 6 -4 0 8 Z' fill='%23f7dc92' opacity='0.65'/%3E%3Cpath transform='translate(94,186) rotate(-8) scale(0.45)' d='M0 8 C-6 -4 -18 -2 -18 8 C-18 17 0 26 0 26 C0 26 18 17 18 8 C18 -2 6 -4 0 8 Z' fill='%23f2cf70' opacity='0.58'/%3E%3Ccircle cx='182' cy='186' r='4' fill='%23f5d988' opacity='0.55'/%3E%3Ccircle cx='22' cy='96' r='3.5' fill='%23f5d988' opacity='0.5'/%3E%3Ccircle cx='116' cy='98' r='2.5' fill='%23ffffff' opacity='0.8'/%3E%3Cpath transform='translate(178,96) scale(0.7)' d='M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5 Z' fill='%23f0cb63' opacity='0.65'/%3E%3C/g%3E%3C/svg%3E");
+        background-size: 220px 220px;
+        background-repeat: repeat;
+        overflow: hidden;
+      }
+
+      /* Decorative floating elements layer */
+      .bg-decor {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .decor-item {
+        position: absolute;
+        opacity: 0.65;
+        user-select: none;
+      }
+
+      .decor-item.ribbon {
+        width: 78px;
+        height: 54px;
+        opacity: 0.45;
+      }
+
+      .decor-item.heart {
+        width: 22px;
+        height: 22px;
+        opacity: 0.55;
+      }
+
+      .decor-item.sparkle {
+        width: 20px;
+        height: 20px;
+        opacity: 0.6;
+      }
+
+      .decor-item.flower {
+        width: 26px;
+        height: 26px;
+        opacity: 0.65;
+      }
+
+      /* Main Card */
+      .lock-card {
+        position: relative;
+        z-index: 1;
+        display: none;
+        width: 100%;
+        max-width: 356px;
+        background: var(--card-bg);
+        border: 2px solid var(--gold-border);
+        border-radius: 28px;
+        padding: 34px 26px 28px;
+        text-align: center;
+        box-shadow:
+          0 14px 36px rgba(209, 169, 64, 0.14),
+          0 4px 12px rgba(209, 169, 64, 0.08);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .lock-card.active {
+        display: block;
+        animation: popIn 0.35s ease-out;
+      }
+
+      /* Slide 1 Intro Screen */
+      .intro-screen {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 380px;
+        background: var(--card-bg);
+        border: 2px solid var(--gold-border);
+        border-radius: 28px;
+        padding: 38px 28px 34px;
+        text-align: center;
+        box-shadow:
+          0 14px 36px rgba(209, 169, 64, 0.14),
+          0 4px 12px rgba(209, 169, 64, 0.08);
+        animation: popIn 0.4s ease-out;
+      }
+
+      .intro-screen.hidden {
+        display: none;
+      }
+
+      .intro-gift {
+        font-size: 3.1rem;
+        margin-bottom: 12px;
+        animation: bounceSoft 2.2s ease-in-out infinite;
+      }
+
+      .intro-title {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1.55rem;
+        font-weight: 700;
+        line-height: 1.25;
+        color: var(--gold-main);
+        margin-bottom: 10px;
+      }
+
+      .intro-desc {
+        font-size: 0.94rem;
+        font-weight: 600;
+        line-height: 1.55;
+        color: var(--text-sub);
+        margin-bottom: 24px;
+      }
+
+      /* Slide 4 Quiz Screen */
+      .quiz-screen {
+        position: relative;
+        z-index: 1;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 390px;
+        background: var(--card-bg);
+        border: 2px solid var(--gold-border);
+        border-radius: 28px;
+        padding: 30px 24px 26px;
+        text-align: center;
+        box-shadow:
+          0 14px 36px rgba(209, 169, 64, 0.14),
+          0 4px 12px rgba(209, 169, 64, 0.08);
+      }
+
+      .quiz-screen.active {
+        display: flex;
+        animation: popIn 0.4s ease-out;
+      }
+
+      .quiz-screen.active.hidden {
+        display: none;
+      }
+
+      .quiz-title {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: var(--gold-main);
+        margin-bottom: 18px;
+      }
+
+      .quiz-options {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        margin-bottom: 16px;
+      }
+
+      .quiz-opt {
+        appearance: none;
+        width: 100%;
+        border: 1.5px solid var(--key-border);
+        background: #ffffff;
+        color: #6b5626;
+        font-family: 'Fredoka', sans-serif;
+        font-size: 0.96rem;
+        font-weight: 600;
+        padding: 12px 18px;
+        border-radius: 14px;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(212, 161, 42, 0.08);
+        transition: transform 0.12s ease, background-color 0.14s ease, border-color 0.14s ease;
+      }
+
+      .quiz-opt:hover {
+        background: #fff6d6;
+        border-color: #e4be55;
+      }
+
+      .quiz-opt:active {
+        transform: scale(0.97);
+      }
+
+      .quiz-opt.wrong {
+        background: #fff0e6;
+        border-color: #e59a6f;
+        color: #a65224;
+      }
+
+      .quiz-opt.correct {
+        background: #ffefad;
+        border-color: #e0b644;
+        color: #5b4818;
+      }
+
+      .quiz-feedback {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: #7d6220;
+        min-height: 22px;
+        margin-bottom: 12px;
+      }
+
+      .quiz-next-btn {
+        display: none;
+      }
+
+      .quiz-next-btn.show {
+        display: inline-block;
+        animation: popIn 0.25s ease-out;
+      }
+
+      /* Love Envelope & Letter Screen (after quiz) */
+      .love-envelope-screen {
+        position: relative;
+        z-index: 1;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+        padding: 16px 12px;
+      }
+
+      .love-envelope-screen.active {
+        display: flex;
+        animation: popIn 0.4s ease-out;
+      }
+
+      .love-envelope-screen.active.hidden {
+        display: none;
+      }
+
+      .envelope-btn {
+        appearance: none;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 8px;
+        margin: 8px 0 10px;
+        transition: transform 0.2s ease;
+      }
+
+      .envelope-btn:hover {
+        transform: scale(1.06) rotate(-2deg);
+      }
+
+      .envelope-btn:active {
+        transform: scale(0.96);
+      }
+
+      .envelope-hint {
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--text-sub);
+        margin-bottom: 10px;
+      }
+
+      .love-letter-wrap {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .love-letter-wrap.show {
+        display: flex;
+        animation: popIn 0.35s ease-out;
+      }
+
+      /* Our Wishes for 2027 Screen (redesigned) */
+      .wishes-screen {
+        position: relative;
+        z-index: 1;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 420px;
+        text-align: center;
+        padding: 16px 12px;
+      }
+
+      .wishes-screen.active {
+        display: flex;
+        animation: popIn 0.4s ease-out;
+      }
+
+      .wishes-screen.active.hidden {
+        display: none;
+      }
+
+      .wishes-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: linear-gradient(180deg, #ffefa8 0%, #fde17a 100%);
+        border: 1.5px solid #ebd073;
+        color: #6b5218;
+        font-family: 'Fredoka', sans-serif;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        padding: 5px 14px;
+        border-radius: 999px;
+        margin-bottom: 8px;
+        box-shadow: 0 3px 10px rgba(212, 161, 42, 0.16);
+      }
+
+      .wishes-sub {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text-sub);
+        margin-bottom: 12px;
+      }
+
+      .wishes-scroll {
+        width: 100%;
+        max-height: 370px;
+        overflow-y: auto;
+        padding: 4px 6px 8px;
+        text-align: left;
+        scrollbar-width: thin;
+        scrollbar-color: #ebd288 transparent;
+        margin-bottom: 14px;
+      }
+
+      .wishes-scroll::-webkit-scrollbar {
+        width: 5px;
+      }
+
+      .wishes-scroll::-webkit-scrollbar-thumb {
+        background: #ebd288;
+        border-radius: 999px;
+      }
+
+      .wishes-intro-card {
+        background: #fffdf4;
+        border: 1.5px dashed #ebd073;
+        border-radius: 16px;
+        padding: 12px 16px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: #6b5a34;
+        line-height: 1.5;
+        margin-bottom: 12px;
+      }
+
+      .wish-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        background: #fffdf4;
+        border: 1.5px solid #f2dfa3;
+        border-radius: 18px;
+        padding: 13px 14px;
+        margin-bottom: 10px;
+        box-shadow: 0 4px 12px rgba(209, 169, 64, 0.1);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .wish-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(209, 169, 64, 0.16);
+      }
+
+      .wish-badge {
+        flex-shrink: 0;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: linear-gradient(180deg, #ffeb99 0%, #f5cf5b 100%);
+        color: #6b5218;
+        font-family: 'Fredoka', sans-serif;
+        font-size: 0.88rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 6px rgba(212, 161, 42, 0.22);
+      }
+
+      .wish-content {
+        flex: 1;
+      }
+
+      .wish-item-title {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 0.94rem;
+        font-weight: 700;
+        color: #b8891d;
+        margin-bottom: 3px;
+      }
+
+      .wish-content p {
+        font-size: 0.86rem;
+        font-weight: 600;
+        line-height: 1.55;
+        color: #6b5a34;
+      }
+
+      .wish-closing-card {
+        background: linear-gradient(180deg, #fff5cc 0%, #ffea9e 100%);
+        border: 1.5px solid #e9c964;
+        border-radius: 18px;
+        padding: 16px 16px;
+        margin-top: 12px;
+        text-align: center;
+        box-shadow: 0 6px 16px rgba(212, 161, 42, 0.16);
+      }
+
+      .wish-closing-card p {
+        font-size: 0.87rem;
+        font-weight: 600;
+        line-height: 1.6;
+        color: #5b4818;
+      }
+
+      .add-wish-box {
+        display: none;
+        width: 100%;
+        background: #fffdf4;
+        border: 1.5px solid #ebd073;
+        border-radius: 18px;
+        padding: 12px;
+        margin-bottom: 12px;
+        box-shadow: 0 4px 12px rgba(209, 169, 64, 0.12);
+      }
+
+      .add-wish-box.show {
+        display: block;
+        animation: popIn 0.25s ease-out;
+      }
+
+      .add-wish-input {
+        width: 100%;
+        border: 1.5px solid #f0dfaa;
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-family: 'Nunito', sans-serif;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: #5b4818;
+        background: #fffdf9;
+        resize: none;
+        outline: none;
+        margin-bottom: 8px;
+      }
+
+      .add-wish-input:focus {
+        border-color: #d4a12a;
+      }
+
+      .wishes-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      /* Final Hug & Fireworks Canvas Upgrade */
+      #fxCanvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        display: none;
+      }
+
+      #fxCanvas.active {
+        display: block;
+      }
+
+      .hug-screen {
+        position: relative;
+        z-index: 2;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 440px;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .hug-screen.active {
+        display: flex;
+        animation: popIn 0.4s ease-out;
+      }
+
+      .hug-pair-wrap {
+        display: none;
+        width: 190px;
+        height: 150px;
+        margin-bottom: 10px;
+      }
+
+      .hug-pair-wrap.show {
+        display: block;
+        animation: popIn 0.55s ease-out;
+      }
+
+      .hug-pair-svg {
+        width: 100%;
+        height: 100%;
+        animation: gentleHug 2.2s ease-in-out infinite;
+        filter: drop-shadow(0 8px 18px rgba(244, 143, 177, 0.35));
+      }
+
+      @keyframes gentleHug {
+        0%, 100% { transform: scale(1) rotate(0deg); }
+        50% { transform: scale(1.06) rotate(-1.5deg); }
+      }
+
+      .hug-message.glow-reveal {
+        animation: cinematicGlow 1.1s ease-out forwards;
+        text-shadow: 0 0 12px rgba(247, 183, 49, 0.65), 0 0 24px rgba(244, 143, 177, 0.45);
+      }
+
+      @keyframes cinematicGlow {
+        0% { opacity: 0; transform: translateY(14px) scale(0.92); filter: blur(4px); }
+        100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+      }
+
+      .hug-icon {
+        font-size: 3.6rem;
+        margin-bottom: 10px;
+        display: inline-block;
+        transition: transform 0.3s ease;
+      }
+
+      .hug-icon.hugging {
+        animation: hugPulse 0.9s ease-in-out infinite;
+      }
+
+      @keyframes hugPulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.28) rotate(-4deg); }
+      }
+
+      .hug-message {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: #b8891d;
+        min-height: 26px;
+        margin-top: 14px;
+      }
+
+      .firework-burst {
+        position: fixed;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 0;
+        animation: fwPop 1.6s ease-out infinite;
+      }
+
+      @keyframes fwPop {
+        0% { transform: scale(0.2); opacity: 0.95; }
+        70% { transform: scale(5.2); opacity: 0.4; }
+        100% { transform: scale(6.8); opacity: 0; }
+      }
+
+      .lock-card.shake {
+        animation: cardShake 0.42s ease-in-out;
+      }
+
+      @keyframes cardShake {
+        0%, 100% { transform: translateX(0); }
+        20% { transform: translateX(-8px); }
+        40% { transform: translateX(8px); }
+        60% { transform: translateX(-5px); }
+        80% { transform: translateX(5px); }
+      }
+
+      .title {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1.55rem;
+        font-weight: 700;
+        line-height: 1.24;
+        color: var(--gold-main);
+        letter-spacing: 0.01em;
+      }
+
+      .title .heart-emoji {
+        font-size: 1.25rem;
+        vertical-align: middle;
+      }
+
+      .subtitle {
+        margin-top: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-sub);
+      }
+
+      /* Cute chicks illustration */
+      .chicks-wrap {
+        margin: 18px auto 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 76px;
+      }
+
+      .chicks-svg {
+        width: 112px;
+        height: 74px;
+        animation: bounceSoft 2.4s ease-in-out infinite;
+      }
+
+      @keyframes bounceSoft {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
+      }
+
+      /* 6-digit PIN dots & hearts indicator */
+      .pin-indicator {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: 12px 0 22px;
+        min-height: 22px;
+      }
+
+      .pin-slot {
+        width: 18px;
+        height: 18px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .pin-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: var(--gold-main);
+        animation: popIn 0.18s ease-out;
+      }
+
+      .pin-heart {
+        width: 17px;
+        height: 17px;
+        stroke: #d7b24c;
+        fill: none;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      @keyframes popIn {
+        0% { transform: scale(0.3); opacity: 0.4; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+
+      /* Keypad grid */
+      .keypad {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px 10px;
+        margin-bottom: 22px;
+      }
+
+      .key-btn {
+        appearance: none;
+        border: 1.5px solid var(--key-border);
+        background-color: var(--key-bg);
+        color: var(--gold-dark);
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1.05rem;
+        font-weight: 500;
+        height: 44px;
+        border-radius: 13px;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(212, 161, 42, 0.08);
+        transition:
+          background-color 0.14s ease,
+          border-color 0.14s ease,
+          transform 0.1s ease,
+          box-shadow 0.14s ease;
+        user-select: none;
+      }
+
+      .key-btn:hover {
+        background-color: #fff6d6;
+        border-color: #e4be55;
+      }
+
+      .key-btn:active,
+      .key-btn.pressed {
+        background-color: var(--key-active);
+        border-color: #e0b644;
+        transform: scale(0.96);
+        box-shadow: 0 1px 2px rgba(212, 161, 42, 0.12);
+      }
+
+      .key-zero {
+        grid-column: 2;
+      }
+
+      /* Clue text */
+      .clue {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--text-clue);
+      }
+
+      .error-msg {
+        margin-top: 8px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #c87b28;
+        min-height: 16px;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      .error-msg.show {
+        opacity: 1;
+      }
+
+      /* Unlocked fullscreen state (sits directly on pastel background) */
+      .unlocked-screen {
+        position: relative;
+        z-index: 1;
+        display: none;
+        width: 100%;
+        max-width: 380px;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .unlocked-screen.active {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        animation: popIn 0.4s ease-out;
+      }
+
+      .lock-card.hidden {
+        display: none;
+      }
+
+      .peek-wrap {
+        width: 148px;
+        height: 152px;
+        margin-bottom: 14px;
+        border-radius: 6px;
+        overflow: hidden;
+        background: transparent;
+      }
+
+      .peek-svg {
+        width: 100%;
+        height: 100%;
+        animation: peekBob 2.6s ease-in-out infinite;
+      }
+
+      @keyframes peekBob {
+        0%, 100% { transform: translateX(0); }
+        50% { transform: translateX(3px); }
+      }
+
+      .unlocked-title {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1.65rem;
+        font-weight: 700;
+        line-height: 1.2;
+        color: #2f2a1f;
+        margin-bottom: 10px;
+      }
+
+      .unlocked-desc {
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: #7a6b49;
+        line-height: 1.5;
+        margin-bottom: 24px;
+      }
+
+      .tap-btn {
+        appearance: none;
+        border: 1.5px solid #ebd073;
+        background: linear-gradient(180deg, #ffeb99 0%, #fde17a 100%);
+        color: #5b4818;
+        font-family: 'Fredoka', sans-serif;
+        font-size: 0.98rem;
+        font-weight: 600;
+        padding: 13px 34px;
+        border-radius: 999px;
+        cursor: pointer;
+        box-shadow: 0 6px 16px rgba(212, 161, 42, 0.22);
+        transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      }
+
+      .tap-btn:hover {
+        background: linear-gradient(180deg, #fff0ad 0%, #ffe68c 100%);
+        box-shadow: 0 8px 20px rgba(212, 161, 42, 0.28);
+      }
+
+      .tap-btn:active {
+        transform: scale(0.96);
+      }
+
+      /* Question screen (after tapping "tap disinii sayang") */
+      .question-screen {
+        position: relative;
+        z-index: 1;
+        display: none;
+        width: 100%;
+        max-width: 420px;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .question-screen.active {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        animation: popIn 0.4s ease-out;
+      }
+
+      .unlocked-screen.active.hidden {
+        display: none;
+      }
+
+      .nod-wrap {
+        width: 120px;
+        height: 128px;
+        margin-bottom: 12px;
+      }
+
+      .nod-svg {
+        width: 100%;
+        height: 100%;
+        animation: nodSoft 2.2s ease-in-out infinite;
+      }
+
+      @keyframes nodSoft {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-4px) rotate(1.5deg); }
+      }
+
+      .question-title {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1.28;
+        color: #6b5626;
+        margin-bottom: 22px;
+      }
+
+      .choice-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .btn-yes {
+        appearance: none;
+        border: 1.5px solid #e9c964;
+        background: linear-gradient(180deg, #ffeb99 0%, #fde073 100%);
+        color: #5b4818;
+        font-family: 'Fredoka', sans-serif;
+        font-size: 0.9rem;
+        font-weight: 700;
+        padding: 12px 24px;
+        border-radius: 999px;
+        cursor: pointer;
+        box-shadow: 0 5px 14px rgba(212, 161, 42, 0.22);
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
+      }
+
+      .btn-yes:hover {
+        box-shadow: 0 7px 18px rgba(212, 161, 42, 0.3);
+      }
+
+      .btn-no {
+        appearance: none;
+        border: 1.5px solid #ecd691;
+        background: #ffffff;
+        color: #6e5926;
+        font-family: 'Fredoka', sans-serif;
+        font-size: 0.9rem;
+        font-weight: 600;
+        padding: 12px 22px;
+        border-radius: 999px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(209, 169, 64, 0.1);
+        transition: transform 0.18s ease, background-color 0.16s ease;
+      }
+
+      .btn-no:hover {
+        background: #fffaf0;
+      }
+
+      .question-note {
+        margin-top: 14px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: #9e7d2e;
+        min-height: 20px;
+      }
+
+      /* Floating hearts & sparkles overlay for question screen */
+      .confetti-layer {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .float-heart {
+        position: absolute;
+        font-size: 16px;
+        opacity: 0.75;
+        animation: driftDown linear infinite;
+      }
+
+      @keyframes driftDown {
+        0% { transform: translateY(-30px) rotate(0deg); opacity: 0; }
+        12% { opacity: 0.85; }
+        88% { opacity: 0.75; }
+        100% { transform: translateY(105vh) rotate(24deg); opacity: 0; }
+      }
+
+      /* Yeay screen (after clicking "OF COURSEEEE!!") */
+      .yeay-screen {
+        position: relative;
+        z-index: 1;
+        display: none;
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .yeay-screen.active {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        animation: popIn 0.4s ease-out;
+      }
+
+      .question-screen.active.hidden {
+        display: none;
+      }
+
+      .wave-wrap {
+        width: 146px;
+        height: 140px;
+        margin-bottom: 10px;
+      }
+
+      .wave-svg {
+        width: 100%;
+        height: 100%;
+        animation: bounceSoft 2.4s ease-in-out infinite;
+      }
+
+      .yeay-title {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1.65rem;
+        font-weight: 700;
+        color: #6b5626;
+        margin-bottom: 10px;
+      }
+
+      .yeay-desc {
+        font-size: 0.9rem;
+        font-weight: 600;
+        line-height: 1.55;
+        color: #7d6d49;
+        margin-bottom: 24px;
+      }
+
+      /* New Year screen (after clicking "GASSS BUKA!!") */
+      .newyear-screen {
+        position: relative;
+        z-index: 1;
+        display: none;
+        width: 100%;
+        max-width: 410px;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .newyear-screen.active {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        animation: popIn 0.4s ease-out;
+      }
+
+      .yeay-screen.active.hidden {
+        display: none;
+      }
+
+      .giggle-wrap {
+        width: 146px;
+        height: 146px;
+        margin-bottom: 12px;
+      }
+
+      .giggle-svg {
+        width: 100%;
+        height: 100%;
+        animation: giggleBob 1.9s ease-in-out infinite;
+      }
+
+      @keyframes giggleBob {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-3px) rotate(-1.5deg); }
+      }
+
+      .newyear-title {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1.62rem;
+        font-weight: 700;
+        color: #d4a12a;
+        letter-spacing: 0.01em;
+        margin-bottom: 10px;
+      }
+
+      .newyear-desc {
+        font-size: 0.9rem;
+        font-weight: 600;
+        line-height: 1.55;
+        color: #6b5626;
+        margin-bottom: 24px;
+      }
+
+      /* Letter screen (after clicking "next surprise") */
+      .letter-screen {
+        position: relative;
+        z-index: 1;
+        display: none;
+        width: 100%;
+        max-width: 390px;
+        text-align: center;
+        padding: 16px 12px;
+      }
+
+      .letter-screen.active {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        animation: popIn 0.4s ease-out;
+      }
+
+      .newyear-screen.active.hidden {
+        display: none;
+      }
+
+      .letter-heading {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1.52rem;
+        font-weight: 700;
+        line-height: 1.18;
+        color: #d4a12a;
+        margin-bottom: 14px;
+        letter-spacing: 0.01em;
+      }
+
+      .letter-card {
+        width: 100%;
+        max-height: 360px;
+        overflow-y: auto;
+        background: #fffdf4;
+        border: 2px solid #f0dfaa;
+        border-radius: 22px;
+        padding: 20px 20px 22px;
+        text-align: left;
+        box-shadow: 0 10px 28px rgba(209, 169, 64, 0.14);
+        margin-bottom: 16px;
+        scrollbar-width: thin;
+        scrollbar-color: #ebd288 transparent;
+      }
+
+      .letter-card::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .letter-card::-webkit-scrollbar-thumb {
+        background: #ebd288;
+        border-radius: 999px;
+      }
+
+      .letter-salutation {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: #5b4818;
+        margin-bottom: 12px;
+      }
+
+      .letter-body {
+        font-size: 0.9rem;
+        font-weight: 600;
+        line-height: 1.68;
+        color: #6b5a34;
+      }
+
+      .letter-body p + p {
+        margin-top: 14px;
+      }
+
+      /* Cheers to 2027 screen (after clicking "next surprise" on letter) */
+      .cheers-screen {
+        position: relative;
+        z-index: 1;
+        display: none;
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .cheers-screen.active {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        animation: popIn 0.4s ease-out;
+      }
+
+      .letter-screen.active.hidden {
+        display: none;
+      }
+
+      .hearts-phone-wrap {
+        width: 148px;
+        height: 146px;
+        margin-bottom: 10px;
+      }
+
+      .hearts-phone-svg {
+        width: 100%;
+        height: 100%;
+        animation: bounceSoft 2.2s ease-in-out infinite;
+      }
+
+      .cheers-title {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1.65rem;
+        font-weight: 700;
+        line-height: 1.15;
+        color: #d4a12a;
+        margin-bottom: 12px;
+      }
+
+      .cheers-desc {
+        font-size: 0.9rem;
+        font-weight: 600;
+        line-height: 1.55;
+        color: #6b5626;
+        margin-bottom: 12px;
+      }
+
+      .cheers-sub {
+        font-size: 0.9rem;
+        font-weight: 600;
+        line-height: 1.5;
+        color: #6b5626;
+        margin-bottom: 24px;
+      }
+
+      /* Final screen (after clicking "last one") */
+      .final-screen {
+        position: relative;
+        z-index: 1;
+        display: none;
+        width: 100%;
+        max-width: 410px;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .final-screen.active {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        animation: popIn 0.4s ease-out;
+      }
+
+      .cheers-screen.active.hidden {
+        display: none;
+      }
+
+      .shy-wrap {
+        width: 146px;
+        height: 142px;
+        margin-bottom: 10px;
+      }
+
+      .shy-svg {
+        width: 100%;
+        height: 100%;
+        animation: bounceSoft 2.4s ease-in-out infinite;
+      }
+
+      .final-title {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1.58rem;
+        font-weight: 700;
+        line-height: 1.18;
+        color: #d4a12a;
+        margin-bottom: 12px;
+      }
+
+      .final-desc {
+        font-size: 0.9rem;
+        font-weight: 600;
+        line-height: 1.55;
+        color: #6b5626;
+        margin-bottom: 14px;
+      }
+
+      .final-love {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #6b5626;
+        margin-bottom: 22px;
+      }
+
+      @media (max-width: 380px) {
+        .lock-card {
+          padding: 28px 20px 24px;
+          border-radius: 24px;
+        }
+        .title {
+          font-size: 1.4rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <!-- Subtle pastel background decorations -->
+      <div class="bg-decor" aria-hidden="true">
+        <!-- Ribbons -->
+        <svg class="decor-item ribbon" style="top: 2%; left: 2%; transform: rotate(-16deg);" viewBox="0 0 100 70">
+          <path d="M50 32 C34 10, 10 12, 16 32 C20 44, 38 40, 50 34 Z" fill="#f7e3ab"/>
+          <path d="M50 32 C66 10, 90 12, 84 32 C80 44, 62 40, 50 34 Z" fill="#f7e3ab"/>
+          <path d="M46 36 L30 62 L40 58 L50 38 Z" fill="#f7e3ab"/>
+          <path d="M54 36 L70 62 L60 58 L50 38 Z" fill="#f7e3ab"/>
+          <circle cx="50" cy="34" r="6" fill="#efd286"/>
+        </svg>
+        <svg class="decor-item ribbon" style="top: 8%; left: 40%; transform: rotate(-8deg);" viewBox="0 0 100 70">
+          <path d="M50 32 C34 10, 10 12, 16 32 C20 44, 38 40, 50 34 Z" fill="#f7e3ab"/>
+          <path d="M50 32 C66 10, 90 12, 84 32 C80 44, 62 40, 50 34 Z" fill="#f7e3ab"/>
+          <path d="M46 36 L30 62 L40 58 L50 38 Z" fill="#f7e3ab"/>
+          <path d="M54 36 L70 62 L60 58 L50 38 Z" fill="#f7e3ab"/>
+          <circle cx="50" cy="34" r="6" fill="#efd286"/>
+        </svg>
+        <svg class="decor-item ribbon" style="top: 1%; right: 3%; transform: rotate(12deg);" viewBox="0 0 100 70">
+          <path d="M50 32 C34 10, 10 12, 16 32 C20 44, 38 40, 50 34 Z" fill="#f7e3ab"/>
+          <path d="M50 32 C66 10, 90 12, 84 32 C80 44, 62 40, 50 34 Z" fill="#f7e3ab"/>
+          <path d="M46 36 L30 62 L40 58 L50 38 Z" fill="#f7e3ab"/>
+          <path d="M54 36 L70 62 L60 58 L50 38 Z" fill="#f7e3ab"/>
+          <circle cx="50" cy="34" r="6" fill="#efd286"/>
+        </svg>
+        <svg class="decor-item ribbon" style="bottom: 3%; left: 4%; transform: rotate(-10deg);" viewBox="0 0 100 70">
+          <path d="M50 32 C34 10, 10 12, 16 32 C20 44, 38 40, 50 34 Z" fill="#f7e3ab"/>
+          <path d="M50 32 C66 10, 90 12, 84 32 C80 44, 62 40, 50 34 Z" fill="#f7e3ab"/>
+          <path d="M46 36 L30 62 L40 58 L50 38 Z" fill="#f7e3ab"/>
+          <path d="M54 36 L70 62 L60 58 L50 38 Z" fill="#f7e3ab"/>
+          <circle cx="50" cy="34" r="6" fill="#efd286"/>
+        </svg>
+
+        <!-- Thin outline hearts -->
+        <svg class="decor-item heart" style="top: 8%; left: 9%; transform: rotate(-8deg);" viewBox="0 0 24 24" fill="none" stroke="#e3c46a" stroke-width="1.4">
+          <path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-4 5 5 0 0 1 9 4c-2 4.5-9 9-9 9z"/>
+        </svg>
+        <svg class="decor-item heart" style="top: 16%; left: 13%; transform: rotate(12deg);" viewBox="0 0 24 24" fill="none" stroke="#e3c46a" stroke-width="1.4">
+          <path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-4 5 5 0 0 1 9 4c-2 4.5-9 9-9 9z"/>
+        </svg>
+        <svg class="decor-item heart" style="top: 4%; left: 60%; transform: rotate(10deg);" viewBox="0 0 24 24" fill="none" stroke="#e3c46a" stroke-width="1.4">
+          <path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-4 5 5 0 0 1 9 4c-2 4.5-9 9-9 9z"/>
+        </svg>
+        <svg class="decor-item heart" style="top: 14%; right: 6%; transform: rotate(15deg);" viewBox="0 0 24 24" fill="none" stroke="#e3c46a" stroke-width="1.4">
+          <path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-4 5 5 0 0 1 9 4c-2 4.5-9 9-9 9z"/>
+        </svg>
+        <svg class="decor-item heart" style="bottom: 18%; right: 8%; transform: rotate(-12deg);" viewBox="0 0 24 24" fill="none" stroke="#e3c46a" stroke-width="1.4">
+          <path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-4 5 5 0 0 1 9 4c-2 4.5-9 9-9 9z"/>
+        </svg>
+
+        <!-- White flowers -->
+        <svg class="decor-item flower" style="top: 12%; right: 24%;" viewBox="0 0 32 32">
+          <circle cx="16" cy="9" r="5" fill="#fffdf2"/>
+          <circle cx="23" cy="14" r="5" fill="#fffdf2"/>
+          <circle cx="20" cy="22" r="5" fill="#fffdf2"/>
+          <circle cx="12" cy="22" r="5" fill="#fffdf2"/>
+          <circle cx="9" cy="14" r="5" fill="#fffdf2"/>
+          <circle cx="16" cy="16" r="4.5" fill="#f7de8c"/>
+        </svg>
+        <svg class="decor-item flower" style="bottom: 24%; left: 10%;" viewBox="0 0 32 32">
+          <circle cx="16" cy="9" r="5" fill="#fffdf2"/>
+          <circle cx="23" cy="14" r="5" fill="#fffdf2"/>
+          <circle cx="20" cy="22" r="5" fill="#fffdf2"/>
+          <circle cx="12" cy="22" r="5" fill="#fffdf2"/>
+          <circle cx="9" cy="14" r="5" fill="#fffdf2"/>
+          <circle cx="16" cy="16" r="4.5" fill="#f7de8c"/>
+        </svg>
+
+        <!-- Sparkle -->
+        <svg class="decor-item sparkle" style="top: 20%; right: 11%;" viewBox="0 0 24 24" fill="#f2cf66">
+          <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/>
+        </svg>
+      </div>
+
+      <!-- Slide 1: Intro screen -->
+      <section class="intro-screen" id="introScreen" aria-label="A Little Surprise for You">
+        <div class="intro-gift" style="width: 132px; height: 132px; margin-bottom: 14px; border-radius: 18px; overflow: hidden;">
+          <img
+            src="https://i.pinimg.com/originals/ea/9e/2a/ea9e2a7e6dec802c8f9017cc9abaad85.jpg"
+            alt="A Little Surprise"
+            style="width: 100%; height: 100%; object-fit: cover; display: block;"
+          />
+        </div>
+        <h1 class="intro-title">A Little Surprise for You</h1>
+        <p class="intro-desc">
+          "Hiii, my favorite person! I made something special for you"
+        </p>
+        <button type="button" class="tap-btn" id="startBtn">open it ♡</button>
+      </section>
+
+      <!-- Centered Lock Card -->
+      <section class="lock-card" id="lockCard" aria-label="Password to My Heart">
+        <div class="lock-view" id="lockView">
+          <h1 class="title">
+            Password to My Heart <span class="heart-emoji">🔐</span>
+          </h1>
+          <p class="subtitle">
+            "Hmm, kalau kamu benar-benar kenal aku, pasti tahu password-nya!"
+          </p>
+
+          <!-- Cute little yellow chicks group -->
+          <div class="chicks-wrap" aria-hidden="true">
+            <svg class="chicks-svg" viewBox="0 0 140 90">
+              <!-- Back left chick -->
+              <g transform="translate(26, 36)">
+                <ellipse cx="0" cy="0" rx="11" ry="12" fill="#ffe169"/>
+                <circle cx="-3.5" cy="-2" r="1.4" fill="#5b4315"/>
+                <circle cx="3.5" cy="-2" r="1.4" fill="#5b4315"/>
+                <polygon points="0,0 -2.5,3 2.5,3" fill="#f29f24"/>
+                <ellipse cx="-10" cy="1" rx="4" ry="2.2" transform="rotate(-25 -10 1)" fill="#ffd23f"/>
+                <ellipse cx="10" cy="1" rx="4" ry="2.2" transform="rotate(25 10 1)" fill="#ffd23f"/>
+              </g>
+              <!-- Back right chick -->
+              <g transform="translate(112, 34)">
+                <ellipse cx="0" cy="0" rx="11" ry="12" fill="#ffe169"/>
+                <circle cx="-3.5" cy="-2" r="1.4" fill="#5b4315"/>
+                <circle cx="3.5" cy="-2" r="1.4" fill="#5b4315"/>
+                <polygon points="0,0 -2.5,3 2.5,3" fill="#f29f24"/>
+                <ellipse cx="-10" cy="1" rx="4" ry="2.2" transform="rotate(-25 -10 1)" fill="#ffd23f"/>
+                <ellipse cx="10" cy="1" rx="4" ry="2.2" transform="rotate(25 10 1)" fill="#ffd23f"/>
+              </g>
+              <!-- Back center chick -->
+              <g transform="translate(70, 26)">
+                <ellipse cx="0" cy="0" rx="10" ry="11" fill="#ffeb85"/>
+                <circle cx="-3" cy="-2" r="1.3" fill="#5b4315"/>
+                <circle cx="3" cy="-2" r="1.3" fill="#5b4315"/>
+                <polygon points="0,0 -2.2,2.8 2.2,2.8" fill="#f29f24"/>
+              </g>
+              <!-- Mid left chick -->
+              <g transform="translate(48, 42)">
+                <ellipse cx="0" cy="0" rx="12" ry="13" fill="#ffd94a"/>
+                <circle cx="-4" cy="-2" r="1.5" fill="#5b4315"/>
+                <circle cx="4" cy="-2" r="1.5" fill="#5b4315"/>
+                <ellipse cx="-6.5" cy="1" rx="2.2" ry="1.3" fill="#ffaf9b" opacity="0.7"/>
+                <ellipse cx="6.5" cy="1" rx="2.2" ry="1.3" fill="#ffaf9b" opacity="0.7"/>
+                <polygon points="0,0 -2.8,3.2 2.8,3.2" fill="#f29f24"/>
+                <ellipse cx="-11" cy="2" rx="4.5" ry="2.5" transform="rotate(-20 -11 2)" fill="#ffcb2e"/>
+                <ellipse cx="11" cy="2" rx="4.5" ry="2.5" transform="rotate(20 11 2)" fill="#ffcb2e"/>
+              </g>
+              <!-- Mid right chick -->
+              <g transform="translate(94, 42)">
+                <ellipse cx="0" cy="0" rx="12" ry="13" fill="#ffd94a"/>
+                <circle cx="-4" cy="-2" r="1.5" fill="#5b4315"/>
+                <circle cx="4" cy="-2" r="1.5" fill="#5b4315"/>
+                <ellipse cx="-6.5" cy="1" rx="2.2" ry="1.3" fill="#ffaf9b" opacity="0.7"/>
+                <ellipse cx="6.5" cy="1" rx="2.2" ry="1.3" fill="#ffaf9b" opacity="0.7"/>
+                <polygon points="0,0 -2.8,3.2 2.8,3.2" fill="#f29f24"/>
+                <ellipse cx="-11" cy="2" rx="4.5" ry="2.5" transform="rotate(-20 -11 2)" fill="#ffcb2e"/>
+                <ellipse cx="11" cy="2" rx="4.5" ry="2.5" transform="rotate(20 11 2)" fill="#ffcb2e"/>
+              </g>
+              <!-- Front main chick -->
+              <g transform="translate(70, 56)">
+                <ellipse cx="0" cy="0" rx="15" ry="16" fill="#ffda47"/>
+                <ellipse cx="-7" cy="14" rx="4" ry="2" fill="#f29f24"/>
+                <ellipse cx="7" cy="14" rx="4" ry="2" fill="#f29f24"/>
+                <ellipse cx="-14" cy="2" rx="5" ry="2.8" transform="rotate(-30 -14 2)" fill="#ffc928"/>
+                <ellipse cx="14" cy="2" rx="5" ry="2.8" transform="rotate(30 14 2)" fill="#ffc928"/>
+                <circle cx="-5" cy="-3" r="1.8" fill="#4f3a12"/>
+                <circle cx="5" cy="-3" r="1.8" fill="#4f3a12"/>
+                <circle cx="-4.4" cy="-3.6" r="0.6" fill="#fff"/>
+                <circle cx="5.6" cy="-3.6" r="0.6" fill="#fff"/>
+                <ellipse cx="-8.5" cy="1" rx="2.6" ry="1.5" fill="#ffa394" opacity="0.75"/>
+                <ellipse cx="8.5" cy="1" rx="2.6" ry="1.5" fill="#ffa394" opacity="0.75"/>
+                <ellipse cx="0" cy="2" rx="4.2" ry="3.4" fill="#52370f"/>
+                <path d="M-3 1.5 Q0 4.5 3 1.5" fill="#f08068"/>
+                <polygon points="0,-2.2 -3.6,0.8 3.6,0.8" fill="#f29f24"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 6-digit PIN Indicator -->
+          <div class="pin-indicator" id="pinIndicator" aria-label="Indikator password"></div>
+
+          <!-- Keypad 1-9, 0 -->
+          <div class="keypad" id="keypad">
+            <button type="button" class="key-btn" data-key="1">1</button>
+            <button type="button" class="key-btn" data-key="2">2</button>
+            <button type="button" class="key-btn" data-key="3">3</button>
+            <button type="button" class="key-btn" data-key="4">4</button>
+            <button type="button" class="key-btn" data-key="5">5</button>
+            <button type="button" class="key-btn" data-key="6">6</button>
+            <button type="button" class="key-btn" data-key="7">7</button>
+            <button type="button" class="key-btn" data-key="8">8</button>
+            <button type="button" class="key-btn" data-key="9">9</button>
+            <button type="button" class="key-btn key-zero" data-key="0">0</button>
+          </div>
+
+          <button type="button" class="tap-btn" id="unlockBtn" style="margin-bottom: 12px; width: 100%; font-size: 0.9rem;">
+            UNLOCK MY HEART
+          </button>
+          <p class="clue">Hint: tanggal yang paling berarti buat kita.</p>
+          <p class="error-msg" id="errorMsg" role="alert"></p>
+        </div>
+      </section>
+
+      <!-- Unlocked screen (shown directly on background after correct PIN) -->
+      <section class="unlocked-screen" id="unlockedScreen" aria-label="Berhasil Dibuka">
+        <div class="peek-wrap" style="border-radius: 16px;">
+          <img
+            src="https://media1.tenor.com/m/aqQM4YJbKJUAAAAC/nailong.gif"
+            alt="Nailong cute gif"
+            style="width: 100%; height: 100%; object-fit: cover; display: block;"
+          />
+        </div>
+
+        <h2 class="unlocked-title">Welcome, My Love! 🐣</h2>
+        <p class="unlocked-desc">
+          "YAYYYY! You're finally here. I've been waiting for you!"<br />
+          "Now, are you ready for your little surprise?"
+        </p>
+        <button type="button" class="tap-btn" id="tapHereBtn">YES, I'M READY!</button>
+      </section>
+
+      <!-- Slide 4: Quiz screen -->
+      <section class="quiz-screen" id="quizScreen" aria-label="Kuis">
+        <h2 class="quiz-title">What do I love the most? 🥰</h2>
+        <div class="quiz-options" id="quizOptions">
+          <button type="button" class="quiz-opt" data-correct="false">Meeting you? 💗</button>
+          <button type="button" class="quiz-opt" data-correct="false">Hugging you? 🫂</button>
+          <button type="button" class="quiz-opt" data-correct="false">Kissing you? 😘</button>
+          <button type="button" class="quiz-opt" data-correct="true">All of the above? ❤</button>
+        </div>
+        <p class="quiz-feedback" id="quizFeedback"></p>
+        <button type="button" class="tap-btn quiz-next-btn" id="quizNextBtn">next ♡</button>
+      </section>
+
+      <!-- Love Envelope & Letter Screen (after quiz) -->
+      <section class="love-envelope-screen" id="loveEnvelopeScreen" aria-label="A Letter for My Favorite Boy">
+        <h2 class="letter-heading">A Letter for My Favorite Boy 💌</h2>
+
+        <div id="envelopeBox">
+          <button type="button" class="envelope-btn" id="envelopeBtn" aria-label="Buka amplop surat cinta">
+            <svg width="168" height="118" viewBox="0 0 168 118">
+              <rect x="6" y="16" width="156" height="96" rx="14" fill="#fffdf4" stroke="#e9c964" stroke-width="3"/>
+              <path d="M8 22 L84 72 L160 22" fill="#fff2c2" stroke="#e9c964" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M8 106 L64 62" stroke="#efd894" stroke-width="2" stroke-linecap="round"/>
+              <path d="M160 106 L104 62" stroke="#efd894" stroke-width="2" stroke-linecap="round"/>
+              <path d="M84 77 c-5-9-17-6-17 3 0 9 17 17 17 17 s17-8 17-17 c0-9-12-12-17-3z" fill="#f48fb1" stroke="#d86996" stroke-width="1.5"/>
+            </svg>
+          </button>
+          <p class="envelope-hint">klik amplopnya untuk membuka surat 💌</p>
+        </div>
+
+        <div class="love-letter-wrap" id="loveLetterWrap">
+          <div class="letter-card">
+            <p class="letter-salutation">A Little Letter for My Mass Nobee 💌</p>
+            <div class="letter-body">
+              <p>Haiii massskuuu sayangggg! 🥺💗</p>
+              <p>Do you love me? Hehe, itu pertanyaan yang nggak akan pernah bosan aku tanyain ke mas.</p>
+              <p>Happy New Year, Masss! Mas mau kan ke 2027 dan tahun-tahun berikutnya bareng aku? HARUS MAU DONG, INI MAKSAAA 😡 KALAU NGGAK SAMA AKU, EMANG MAU SAMA SIAPAAA?!</p>
+              <p>Satu hal yang ingin aku bilang ke Mas Nobee, I’ll always be your little girl, yang selalu bisa mas andalkan dan libatkan di setiap kondisi dan perasaan mas. Yang selalu bisa jadi rumah ternyaman untuk mas pulang di segala kondisi, yang menjadi pembawa rezeki, penenang, dan sumber bahagia Mas Nobee.</p>
+              <p>Aku nggak mau ngomong banyak-banyak, intinya…</p>
+              <p><strong>I LOVEEEE UUUUUUUUUU ENDLESSLY. ❤️</strong></p>
+              <p>Jangan jahatin aku yaaa 😕 Aku kan cuma gadis kecil yang sayang banget sama mas.</p>
+              <p>Forever your little girl. ♡</p>
+            </div>
+          </div>
+          <button type="button" class="tap-btn" id="loveLetterNextBtn">next ♡</button>
+        </div>
+      </section>
+
+      <!-- Our Wishes for 2027 Screen -->
+      <section class="wishes-screen" id="wishesScreen" aria-label="Our Wishes for 2027">
+        <span class="wishes-pill">✨ 2027 WISH LIST</span>
+        <h2 class="letter-heading" style="margin-bottom: 4px;">Our Wishes for 2027 ✨</h2>
+        <p class="wishes-sub">My little wishes for us in 2027 ♡</p>
+
+        <div class="wishes-scroll" id="wishesScroll">
+          <div class="wishes-intro-card">
+            <strong style="color: #5b4818;">Dear Mas Nobee,</strong><br />
+            Ada beberapa hal yang aku harapkan di tahun 2027 ini...
+          </div>
+
+          <div class="wish-card">
+            <span class="wish-badge">1</span>
+            <div class="wish-content">
+              <div class="wish-item-title">More Love ♡</div>
+              <p>Semoga di tahun ini kita bisa saling menyayangi lebih banyak lagi, lebih memahami satu sama lain, dan nggak pernah berhenti memilih satu sama lain.</p>
+            </div>
+          </div>
+
+          <div class="wish-card">
+            <span class="wish-badge">2</span>
+            <div class="wish-content">
+              <div class="wish-item-title">Always Be Your Home ♡</div>
+              <p>Semoga aku selalu bisa jadi rumah ternyaman buat mas pulang, tempat mas cerita apa pun tanpa takut dihakimi, tempat mas berbagi bahagia maupun sedih.</p>
+            </div>
+          </div>
+
+          <div class="wish-card">
+            <span class="wish-badge">3</span>
+            <div class="wish-content">
+              <div class="wish-item-title">Growing Together ♡</div>
+              <p>Semoga kita bisa sama-sama tumbuh menjadi versi terbaik dari diri kita, saling mendukung impian satu sama lain, dan selalu bangga dengan setiap langkah yang kita ambil.</p>
+            </div>
+          </div>
+
+          <div class="wish-card">
+            <span class="wish-badge">4</span>
+            <div class="wish-content">
+              <div class="wish-item-title">More Memories ♡</div>
+              <p>Semoga tahun ini lebih banyak pelukan, lebih banyak ketemu, lebih banyak jalan-jalan bareng, lebih banyak ketawa, dan lebih banyak kenangan yang bisa kita ceritain di tahun-tahun berikutnya.</p>
+            </div>
+          </div>
+
+          <div class="wish-card">
+            <span class="wish-badge">5</span>
+            <div class="wish-content">
+              <div class="wish-item-title">Still Us, Always ♡</div>
+              <p>Semoga bukan cuma 2027, tapi tahun-tahun setelahnya juga masih ada kita. Dengan cerita yang makin panjang, cinta yang makin dewasa, dan hati yang tetap saling memilih.</p>
+            </div>
+          </div>
+
+          <div class="wish-closing-card" id="wishClosingCard">
+            <div class="wish-item-title" style="color: #6b5218; margin-bottom: 6px;">And my biggest wish is... ✨</div>
+            <p>Semoga Allah selalu menjaga mas, menjaga aku, dan menjaga kita dalam segala keadaan. Semoga hubungan ini selalu membawa kebaikan, kebahagiaan, dan keberkahan untuk kita berdua.</p>
+            <p style="margin-top: 10px; font-weight: 800; color: #5b4818;">I hope it's always you and me, in every year that comes. ❤️</p>
+          </div>
+        </div>
+
+        <div class="add-wish-box" id="addWishBox">
+          <textarea
+            id="addWishInput"
+            class="add-wish-input"
+            rows="2"
+            placeholder="tulis harapan kamu untuk kita di 2027... ✨"
+          ></textarea>
+          <div class="wishes-actions">
+            <button type="button" class="tap-btn" id="saveWishBtn" style="padding: 9px 20px; font-size: 0.86rem;">Simpan Wish ✨</button>
+            <button type="button" class="btn-no" id="cancelWishBtn" style="padding: 9px 18px; font-size: 0.86rem;">Batal</button>
+          </div>
+        </div>
+
+        <div class="wishes-actions">
+          <button type="button" class="tap-btn" id="makeWishBtn">MAKE ONE MORE WISH ♡</button>
+          <button type="button" class="btn-no" id="wishesNextBtn" style="padding: 12px 22px;">next ♡</button>
+        </div>
+      </section>
+
+      <!-- Floating confetti/hearts layer (activated on question screen) -->
+      <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+      <!-- Question screen (shown after clicking "tap disinii sayang") -->
+      <section class="question-screen" id="questionScreen" aria-label="Pertanyaan Tahun Baru">
+        <div class="nod-wrap" aria-hidden="true">
+          <svg class="nod-svg" viewBox="0 0 140 148">
+            <defs>
+              <radialGradient id="cuteYellow" cx="44%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#fff099"/>
+                <stop offset="55%" stop-color="#ffda52"/>
+                <stop offset="100%" stop-color="#f7b633"/>
+              </radialGradient>
+            </defs>
+            <!-- Body -->
+            <ellipse cx="70" cy="118" rx="38" ry="30" fill="url(#cuteYellow)"/>
+            <!-- Head -->
+            <ellipse cx="70" cy="58" rx="40" ry="42" fill="url(#cuteYellow)"/>
+            <!-- Closed gentle eyes -->
+            <path d="M47 58 Q54 63 61 58" fill="none" stroke="#c89228" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M79 58 Q86 63 93 58" fill="none" stroke="#c89228" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- Rosy cheeks -->
+            <ellipse cx="44" cy="66" rx="6" ry="3.5" fill="#ffb89e" opacity="0.45"/>
+            <ellipse cx="96" cy="66" rx="6" ry="3.5" fill="#ffb89e" opacity="0.45"/>
+            <!-- Folded cute arms / hands -->
+            <ellipse cx="45" cy="108" rx="18" ry="12" transform="rotate(24 45 108)" fill="#ffcf42"/>
+            <ellipse cx="95" cy="108" rx="18" ry="12" transform="rotate(-24 95 108)" fill="#ffcf42"/>
+            <!-- Small badge/heart patch on chest -->
+            <rect x="61" y="102" width="18" height="22" rx="4" fill="#fffdf6" opacity="0.9"/>
+            <circle cx="67" cy="109" r="2" fill="#4f4331"/>
+            <circle cx="73" cy="116" r="2.2" fill="#4f4331"/>
+          </svg>
+        </div>
+
+        <h2 class="question-title">
+          sayanggg, udah siap masuk ke<br />
+          tahun yang baru bareng aku??
+        </h2>
+
+        <div class="choice-row">
+          <button type="button" class="btn-yes" id="btnYes">OF COURSEEEE!!</button>
+          <button type="button" class="btn-no" id="btnNo">hmm pikir-pikir dulu</button>
+        </div>
+
+        <p class="question-note" id="questionNote"></p>
+      </section>
+
+      <!-- Yeay screen (shown after clicking "OF COURSEEEE!!") -->
+      <section class="yeay-screen" id="yeayScreen" aria-label="Yeayy Kejutan">
+        <div class="wave-wrap" aria-hidden="true">
+          <svg class="wave-svg" viewBox="0 0 160 150">
+            <defs>
+              <radialGradient id="waveYellow" cx="44%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#fff099"/>
+                <stop offset="55%" stop-color="#ffda52"/>
+                <stop offset="100%" stop-color="#f7b633"/>
+              </radialGradient>
+            </defs>
+            <!-- Soft blue bowl behind -->
+            <path d="M24 92 Q80 148 136 92 L126 84 L34 84 Z" fill="#8ca6be"/>
+            <ellipse cx="80" cy="86" rx="54" ry="9" fill="#c7d6e3"/>
+            <!-- Tiny peeking chick on bowl edge -->
+            <circle cx="122" cy="75" r="7" fill="#ffd94a"/>
+            <circle cx="120" cy="74" r="1.2" fill="#4f3a12"/>
+            <circle cx="124" cy="74" r="1.2" fill="#4f3a12"/>
+            <!-- Waving left arm -->
+            <ellipse cx="42" cy="68" rx="9" ry="18" transform="rotate(-38 42 68)" fill="url(#waveYellow)"/>
+            <!-- Body -->
+            <ellipse cx="80" cy="96" rx="28" ry="30" fill="url(#waveYellow)"/>
+            <!-- Cream belly -->
+            <ellipse cx="80" cy="100" rx="18" ry="20" fill="#fff9e2"/>
+            <!-- Right arm on hip -->
+            <ellipse cx="106" cy="82" rx="8" ry="16" transform="rotate(28 106 82)" fill="#ffcf42"/>
+            <!-- Tiny legs -->
+            <ellipse cx="66" cy="126" rx="8" ry="10" fill="url(#waveYellow)"/>
+            <ellipse cx="94" cy="126" rx="8" ry="10" fill="url(#waveYellow)"/>
+            <!-- Head -->
+            <ellipse cx="80" cy="46" rx="28" ry="30" fill="url(#waveYellow)"/>
+            <!-- Closed happy eyes -->
+            <path d="M64 46 Q69 49 74 46" fill="none" stroke="#4f3a12" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M86 46 Q91 49 96 46" fill="none" stroke="#4f3a12" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Smile -->
+            <path d="M74 56 Q80 60 86 56" fill="none" stroke="#6b4f18" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <h2 class="yeay-title">YEAYYYY!!</h2>
+        <p class="yeay-desc">
+          makasih udah mau buka kejutan kecil dari aku.<br />
+          sekarang siap-siap yaa, ada pesan spesial buat<br />
+          manusia favorit akuuu 🤍
+        </p>
+        <button type="button" class="tap-btn" id="openSurpriseBtn">GASSS BUKA!! ♡</button>
+      </section>
+
+      <!-- Happy New Year 2027 screen (shown after clicking "GASSS BUKA!!") -->
+      <section class="newyear-screen" id="newyearScreen" aria-label="Happy New Year 2027">
+        <div class="giggle-wrap" aria-hidden="true">
+          <svg class="giggle-svg" viewBox="0 0 160 160">
+            <defs>
+              <radialGradient id="giggleYellow" cx="42%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#fff099"/>
+                <stop offset="55%" stop-color="#ffdc52"/>
+                <stop offset="100%" stop-color="#f7b430"/>
+              </radialGradient>
+            </defs>
+            <!-- Body / shoulders -->
+            <ellipse cx="78" cy="148" rx="46" ry="30" fill="url(#giggleYellow)"/>
+            <!-- Head -->
+            <ellipse cx="78" cy="78" rx="46" ry="50" fill="url(#giggleYellow)"/>
+            <!-- Mischievous cute eyes -->
+            <ellipse cx="56" cy="74" rx="10" ry="6" transform="rotate(10 56 74)" fill="#2d261d"/>
+            <ellipse cx="58" cy="73.5" rx="4" ry="2.4" transform="rotate(10 58 73.5)" fill="#70b387"/>
+            <circle cx="54" cy="72.5" r="1.4" fill="#fff"/>
+            <ellipse cx="96" cy="74" rx="10" ry="6" transform="rotate(-10 96 74)" fill="#2d261d"/>
+            <ellipse cx="94" cy="73.5" rx="4" ry="2.4" transform="rotate(-10 94 73.5)" fill="#70b387"/>
+            <circle cx="98" cy="72.5" r="1.4" fill="#fff"/>
+            <!-- Rosy cheeks -->
+            <ellipse cx="44" cy="88" rx="8" ry="4" fill="#ff9e82" opacity="0.45"/>
+            <ellipse cx="108" cy="88" rx="8" ry="4" fill="#ff9e82" opacity="0.45"/>
+            <!-- Smile peeking behind hand -->
+            <path d="M68 102 Q78 108 88 102" fill="#fffdf6" stroke="#c88d26" stroke-width="2" stroke-linecap="round"/>
+            <!-- Shy hand covering mouth -->
+            <ellipse cx="106" cy="126" rx="18" ry="26" transform="rotate(-32 106 126)" fill="url(#giggleYellow)"/>
+            <ellipse cx="89" cy="103" rx="6" ry="3.5" transform="rotate(-24 89 103)" fill="#e8a427"/>
+            <ellipse cx="95" cy="100" rx="6" ry="3.5" transform="rotate(-20 95 100)" fill="#e8a427"/>
+            <ellipse cx="101" cy="99" rx="5.5" ry="3.2" transform="rotate(-14 101 99)" fill="#e8a427"/>
+          </svg>
+        </div>
+
+        <h2 class="newyear-title">HAPPY NEW YEAR 2027!!</h2>
+        <p class="newyear-desc">
+          new year, new memories, but still the same<br />
+          person i wanna spend my days with. YOUUU!!
+        </p>
+        <button type="button" class="tap-btn" id="nextSurpriseBtn">next surprise 🤍</button>
+      </section>
+
+      <!-- Letter screen (shown after clicking "next surprise") -->
+      <section class="letter-screen" id="letterScreen" aria-label="Surat Tahun Baru">
+        <h2 class="letter-heading">
+          HAPPY NEW YEAR<br />
+          SAYANGGG!!!
+        </h2>
+
+        <div class="letter-card">
+          <p class="letter-salutation">selamat tahun baru sayangku🥳🤍</p>
+          <div class="letter-body">
+            <p>
+              hiiii sayanggg, selamat tahun baru yaaa!! akhirnya kita sampai juga di tahun yang baru. sebelum semuanya mulai sibuk lagi, aku mau nyempetin buat bilang sesuatu ke manusia paling spesial yang aku punya. iyaaa, kamuuu!! 😚
+            </p>
+            <p>
+              pertama-tama, makasih banyak yaa udah hadir di hidup aku. makasih udah jadi bagian dari hari-hari aku, udah mau dengerin cerita random aku, nemenin aku, ngadepin sifat aku yang kadang ngeselin, dan tetep bertahan sama aku sampai sekarang. aku bener-bener bersyukur banget punya kamu.
+            </p>
+            <p>
+              di tahun yang baru ini, semoga semua harapan dan impian kamu satu per satu terwujud yaa. semoga kamu selalu sehat, bahagia, dikelilingi hal-hal baik, dan jangan lupa kalau kamu selalu punya aku di sini buat nemenin kamu. 🤍
+            </p>
+          </div>
+        </div>
+
+        <button type="button" class="tap-btn" id="letterNextBtn">next surprise 🤍</button>
+      </section>
+
+      <!-- Cheers to 2027 screen (shown after clicking "next surprise" on letter) -->
+      <section class="cheers-screen" id="cheersScreen" aria-label="Cheers to 2027">
+        <div class="hearts-phone-wrap" aria-hidden="true">
+          <svg class="hearts-phone-svg" viewBox="0 0 160 156">
+            <!-- Soft white backing -->
+            <rect x="8" y="8" width="144" height="140" rx="18" fill="#fffdf6" opacity="0.55"/>
+            <!-- Yellow character body -->
+            <path d="M36 142 Q32 96 50 72 Q68 38 96 48 Q122 58 118 104 L118 142 Z" fill="#ffd93b" stroke="#9e6d18" stroke-width="2.5"/>
+            <!-- Cute teary eye -->
+            <ellipse cx="86" cy="76" rx="9" ry="10" fill="#4f3312"/>
+            <circle cx="84" cy="72" r="3.4" fill="#fff"/>
+            <circle cx="89" cy="79" r="1.8" fill="#fff"/>
+            <!-- Phone held in hand -->
+            <g transform="translate(88, 92) rotate(24)">
+              <rect x="0" y="0" width="38" height="54" rx="8" fill="#6f737a" stroke="#45484e" stroke-width="2.5"/>
+              <rect x="4" y="5" width="30" height="44" rx="5" fill="#898e96"/>
+              <circle cx="19" cy="24" r="6" fill="#d9dce0"/>
+              <circle cx="19" cy="24" r="2.5" fill="#6f737a"/>
+            </g>
+            <!-- Hand holding phone -->
+            <circle cx="122" cy="112" r="12" fill="#ffd93b" stroke="#9e6d18" stroke-width="2.5"/>
+            <!-- Floating pink hearts -->
+            <path d="M46 42 c-6-10-20-6-20 4 0 10 20 20 20 20 s20-10 20-20 c0-10-14-14-20-4z" fill="#ffbfd1" stroke="#d97f9b" stroke-width="1.6"/>
+            <path d="M108 56 c-7-12-24-7-24 5 0 12 24 24 24 24 s24-12 24-24 c0-12-17-17-24-5z" fill="#ffc4d6" stroke="#d97f9b" stroke-width="1.8"/>
+            <path d="M42 74 c-5-8-16-5-16 3 0 8 16 16 16 16 s16-8 16-16 c0-8-11-11-16-3z" fill="#ffb8cc" stroke="#d97f9b" stroke-width="1.4"/>
+            <path d="M74 106 c-5-8-15-5-15 3 0 8 15 15 15 15 s15-7 15-15 c0-8-10-11-15-3z" fill="#ffc9d9" stroke="#d97f9b" stroke-width="1.4"/>
+            <path d="M126 36 c-4-7-13-4-13 3 0 7 13 13 13 13 s13-6 13-13 c0-7-9-10-13-3z" fill="#ffbfd1" stroke="#d97f9b" stroke-width="1.3"/>
+          </svg>
+        </div>
+
+        <h2 class="cheers-title">
+          CHEERS TO<br />
+          2027!!
+        </h2>
+        <p class="cheers-desc">
+          makasih ya udah jadi salah satu cerita paling<br />
+          indah di hidup aku. i'm so lucky to have youuu!<br />
+          🥹
+        </p>
+        <p class="cheers-sub">
+          more laughter, more hugs, more memories, and<br />
+          more us!!
+        </p>
+        <button type="button" class="tap-btn" id="lastOneBtn">last one ♡</button>
+      </section>
+
+      <!-- Final screen (shown after clicking "last one") -->
+      <section class="final-screen" id="finalScreen" aria-label="Let's Make 2027 Unforgettable">
+        <div class="shy-wrap" aria-hidden="true">
+          <svg class="shy-svg" viewBox="0 0 160 156">
+            <defs>
+              <radialGradient id="shyYellow" cx="44%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#fff29e"/>
+                <stop offset="55%" stop-color="#ffdc52"/>
+                <stop offset="100%" stop-color="#f7b633"/>
+              </radialGradient>
+            </defs>
+            <!-- Body -->
+            <ellipse cx="80" cy="134" rx="40" ry="30" fill="url(#shyYellow)"/>
+            <ellipse cx="80" cy="136" rx="26" ry="20" fill="#fff9e2"/>
+            <!-- Head -->
+            <ellipse cx="80" cy="68" rx="44" ry="48" fill="url(#shyYellow)"/>
+            <!-- Closed happy shy eyes -->
+            <path d="M56 72 Q62 76 68 72" fill="none" stroke="#c89228" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M92 72 Q98 76 104 72" fill="none" stroke="#c89228" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Rosy cheeks -->
+            <ellipse cx="52" cy="84" rx="8" ry="4" fill="#ffa085" opacity="0.45"/>
+            <ellipse cx="108" cy="84" rx="8" ry="4" fill="#ffa085" opacity="0.45"/>
+            <!-- Left hand covering cheek -->
+            <ellipse cx="44" cy="96" rx="18" ry="26" transform="rotate(-18 44 96)" fill="url(#shyYellow)"/>
+            <ellipse cx="44" cy="74" rx="4" ry="6" transform="rotate(-10 44 74)" fill="#7d5620"/>
+            <ellipse cx="52" cy="72" rx="4" ry="6" fill="#7d5620"/>
+            <ellipse cx="59" cy="76" rx="3.5" ry="5.5" transform="rotate(14 59 76)" fill="#7d5620"/>
+            <!-- Right hand covering cheek -->
+            <ellipse cx="116" cy="96" rx="18" ry="26" transform="rotate(18 116 96)" fill="url(#shyYellow)"/>
+            <ellipse cx="116" cy="74" rx="4" ry="6" transform="rotate(10 116 74)" fill="#7d5620"/>
+            <ellipse cx="108" cy="72" rx="4" ry="6" fill="#7d5620"/>
+            <ellipse cx="101" cy="76" rx="3.5" ry="5.5" transform="rotate(-14 101 76)" fill="#7d5620"/>
+          </svg>
+        </div>
+
+        <h2 class="final-title">
+          LET'S MAKE<br />
+          2027 UNFORGETTABLE!!
+        </h2>
+        <p class="final-desc">
+          tahun baru, cerita baru, tapi orang favorit aku<br />
+          tetap kamu. see you in every beautiful moment,<br />
+          sayanggg!! 🤍
+        </p>
+        <p class="final-love">i love you, always. ♡</p>
+        <button type="button" class="tap-btn" id="replayBtn">replay ♡</button>
+      </section>
+
+      <!-- Fullscreen Fireworks & Hearts Canvas (activated on ending screen) -->
+      <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+      <!-- Final Hug & Fireworks Screen (after wishes next) -->
+      <section class="hug-screen" id="hugScreen" aria-label="Happy New Year, My Love!">
+        <div class="hug-icon" id="hugIcon" aria-hidden="true">🎆</div>
+        <div class="hug-pair-wrap" id="hugPairWrap" aria-hidden="true">
+          <svg class="hug-pair-svg" viewBox="0 0 200 156">
+            <!-- Soft golden aura behind hugging couple -->
+            <ellipse cx="100" cy="86" rx="76" ry="58" fill="rgba(255, 224, 130, 0.32)"/>
+            <!-- Floating mini heart above -->
+            <path d="M100 32 c-6-10-18-6-18 4 0 9 18 17 18 17 s18-8 18-17 c0-10-12-14-18-4z" fill="#ff7aa2"/>
+            <!-- Left character (yellow) -->
+            <g transform="translate(74, 92)">
+              <ellipse cx="0" cy="24" rx="28" ry="30" fill="#ffda52"/>
+              <ellipse cx="0" cy="-16" rx="26" ry="26" fill="#ffda52"/>
+              <path d="M-10 -18 Q-5 -14 0 -18" fill="none" stroke="#5b4315" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M4 -18 Q9 -14 14 -18" fill="none" stroke="#5b4315" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="-12" cy="-10" rx="5" ry="2.8" fill="#ffa394" opacity="0.55"/>
+              <ellipse cx="22" cy="14" rx="18" ry="9" transform="rotate(-12 22 14)" fill="#ffcf42"/>
+            </g>
+            <!-- Right character (soft blush pink) -->
+            <g transform="translate(126, 96)">
+              <ellipse cx="0" cy="22" rx="26" ry="28" fill="#ffbfd1"/>
+              <ellipse cx="0" cy="-16" rx="24" ry="24" fill="#ffbfd1"/>
+              <path d="M-12 -18 Q-7 -14 -2 -18" fill="none" stroke="#6b384a" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M2 -18 Q7 -14 12 -18" fill="none" stroke="#6b384a" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="10" cy="-10" rx="5" ry="2.8" fill="#ff85a8" opacity="0.5"/>
+              <ellipse cx="-22" cy="14" rx="18" ry="9" transform="rotate(12 -22 14)" fill="#ffa8c2"/>
+            </g>
+          </svg>
+        </div>
+        <h2 class="final-title">Happy New Year, My Love!</h2>
+        <p class="final-desc">
+          "Thank you for being my favorite part of 2026. And if I could choose again, I'd still choose you."
+        </p>
+        <p class="final-love">
+          "Here's to another year of loving you. I love you, always. ♡"
+        </p>
+        <button type="button" class="tap-btn" id="hugBtn">ONE LAST HUG?</button>
+        <p class="hug-message" id="hugMessage"></p>
+        <button type="button" class="btn-no" id="replayHugBtn" style="margin-top: 14px; display: none;">replay ♡</button>
+      </section>
+    </main>
+
+    <script>
+      // Ubah tanggal spesial di sini (4 digit: 23/12)
+      const CORRECT_PIN = '2312';
+      const PIN_LENGTH = 4;
+
+      let enteredPin = '';
+      const introScreen = document.getElementById('introScreen');
+      const startBtn = document.getElementById('startBtn');
+      const lockCard = document.getElementById('lockCard');
+      const unlockBtn = document.getElementById('unlockBtn');
+      const unlockedScreen = document.getElementById('unlockedScreen');
+      const quizScreen = document.getElementById('quizScreen');
+      const quizOptions = document.getElementById('quizOptions');
+      const quizFeedback = document.getElementById('quizFeedback');
+      const quizNextBtn = document.getElementById('quizNextBtn');
+      const loveEnvelopeScreen = document.getElementById('loveEnvelopeScreen');
+      const envelopeBox = document.getElementById('envelopeBox');
+      const envelopeBtn = document.getElementById('envelopeBtn');
+      const loveLetterWrap = document.getElementById('loveLetterWrap');
+      const loveLetterNextBtn = document.getElementById('loveLetterNextBtn');
+      const wishesScreen = document.getElementById('wishesScreen');
+      const wishesScroll = document.getElementById('wishesScroll');
+      const wishClosingCard = document.getElementById('wishClosingCard');
+      const addWishBox = document.getElementById('addWishBox');
+      const addWishInput = document.getElementById('addWishInput');
+      const saveWishBtn = document.getElementById('saveWishBtn');
+      const cancelWishBtn = document.getElementById('cancelWishBtn');
+      const makeWishBtn = document.getElementById('makeWishBtn');
+      const wishesNextBtn = document.getElementById('wishesNextBtn');
+      const hugScreen = document.getElementById('hugScreen');
+      const fxCanvas = document.getElementById('fxCanvas');
+      const hugPairWrap = document.getElementById('hugPairWrap');
+      const hugIcon = document.getElementById('hugIcon');
+      const hugBtn = document.getElementById('hugBtn');
+      const hugMessage = document.getElementById('hugMessage');
+      const replayHugBtn = document.getElementById('replayHugBtn');
+      const questionScreen = document.getElementById('questionScreen');
+      const yeayScreen = document.getElementById('yeayScreen');
+      const newyearScreen = document.getElementById('newyearScreen');
+      const letterScreen = document.getElementById('letterScreen');
+      const cheersScreen = document.getElementById('cheersScreen');
+      const finalScreen = document.getElementById('finalScreen');
+      const openSurpriseBtn = document.getElementById('openSurpriseBtn');
+      const nextSurpriseBtn = document.getElementById('nextSurpriseBtn');
+      const letterNextBtn = document.getElementById('letterNextBtn');
+      const lastOneBtn = document.getElementById('lastOneBtn');
+      const replayBtn = document.getElementById('replayBtn');
+      const confettiLayer = document.getElementById('confettiLayer');
+      const pinIndicator = document.getElementById('pinIndicator');
+      const keypad = document.getElementById('keypad');
+      const errorMsg = document.getElementById('errorMsg');
+      const tapHereBtn = document.getElementById('tapHereBtn');
+      const btnYes = document.getElementById('btnYes');
+      const btnNo = document.getElementById('btnNo');
+      const questionNote = document.getElementById('questionNote');
+
+      const HEART_SVG =
+        '<svg class="pin-heart" viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path d="M12 20.5s-7.2-4.6-9.2-9.2A5.2 5.2 0 0 1 12 6.8a5.2 5.2 0 0 1 9.2 4.5c-2 4.6-9.2 9.2-9.2 9.2z"/>' +
+        '</svg>';
+
+      function renderIndicator() {
+        let html = '';
+        for (let i = 0; i < PIN_LENGTH; i++) {
+          if (i < enteredPin.length) {
+            html += '<span class="pin-slot"><span class="pin-dot"></span></span>';
+          } else {
+            html += '<span class="pin-slot">' + HEART_SVG + '</span>';
+          }
+        }
+        pinIndicator.innerHTML = html;
+      }
+
+      function showError(text) {
+        errorMsg.textContent = text;
+        errorMsg.classList.add('show');
+        lockCard.classList.remove('shake');
+        void lockCard.offsetWidth;
+        lockCard.classList.add('shake');
+        setTimeout(() => {
+          errorMsg.classList.remove('show');
+        }, 1600);
+      }
+
+      function verifyPin() {
+        if (enteredPin === CORRECT_PIN) {
+          lockCard.classList.add('hidden');
+          unlockedScreen.classList.add('active');
+        } else {
+          showError('upss salah nihh, coba lagi yaa 🙈');
+          enteredPin = '';
+          renderIndicator();
+        }
+      }
+
+      function handleDigit(digit) {
+        if (enteredPin.length >= PIN_LENGTH) return;
+        enteredPin += digit;
+        renderIndicator();
+
+        if (enteredPin.length === PIN_LENGTH) {
+          setTimeout(verifyPin, 220);
+        }
+      }
+
+      unlockBtn.addEventListener('click', () => {
+        if (enteredPin.length < PIN_LENGTH) {
+          showError('masukin 4 digit passwordnya dulu yaa 🔐');
+          return;
+        }
+        verifyPin();
+      });
+
+      function handleBackspace() {
+        if (enteredPin.length > 0) {
+          enteredPin = enteredPin.slice(0, -1);
+          renderIndicator();
+        }
+      }
+
+      startBtn.addEventListener('click', () => {
+        introScreen.classList.add('hidden');
+        lockCard.classList.add('active');
+      });
+
+      keypad.addEventListener('click', (e) => {
+        const btn = e.target.closest('.key-btn');
+        if (!btn) return;
+        handleDigit(btn.dataset.key);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!lockCard.classList.contains('active') || lockCard.classList.contains('hidden')) return;
+        if (e.key >= '0' && e.key <= '9') {
+          handleDigit(e.key);
+          const btn = keypad.querySelector('[data-key="' + e.key + '"]');
+          if (btn) {
+            btn.classList.add('pressed');
+            setTimeout(() => btn.classList.remove('pressed'), 120);
+          }
+        } else if (e.key === 'Backspace') {
+          handleBackspace();
+        } else if (e.key === 'Escape') {
+          enteredPin = '';
+          renderIndicator();
+        }
+      });
+
+      function startHearts() {
+        const symbols = ['💛', '♡', '🤎', '✦', '💛', '♡'];
+        confettiLayer.innerHTML = '';
+        for (let i = 0; i < 24; i++) {
+          const el = document.createElement('span');
+          el.className = 'float-heart';
+          el.textContent = symbols[i % symbols.length];
+          el.style.left = Math.random() * 96 + '%';
+          el.style.fontSize = 12 + Math.random() * 12 + 'px';
+          el.style.color = '#8a6c23';
+          el.style.animationDuration = 6 + Math.random() * 7 + 's';
+          el.style.animationDelay = -Math.random() * 8 + 's';
+          confettiLayer.appendChild(el);
+        }
+      }
+
+      tapHereBtn.addEventListener('click', () => {
+        unlockedScreen.classList.add('hidden');
+        quizScreen.classList.add('active');
+      });
+
+      quizOptions.addEventListener('click', (e) => {
+        const btn = e.target.closest('.quiz-opt');
+        if (!btn) return;
+        const isCorrect = btn.dataset.correct === 'true';
+        quizOptions.querySelectorAll('.quiz-opt').forEach((b) => {
+          b.classList.remove('wrong', 'correct');
+        });
+        if (isCorrect) {
+          btn.classList.add('correct');
+          quizFeedback.textContent = '🥰 YAYYYY, YOU KNOW ME SO WELL!';
+          quizNextBtn.classList.add('show');
+        } else {
+          btn.classList.add('wrong');
+          quizFeedback.textContent = 'How dare you get that wrong?! 😤';
+          quizNextBtn.classList.remove('show');
+        }
+      });
+
+      quizNextBtn.addEventListener('click', () => {
+        quizScreen.classList.add('hidden');
+        loveEnvelopeScreen.classList.add('active');
+      });
+
+      envelopeBtn.addEventListener('click', () => {
+        envelopeBox.style.display = 'none';
+        loveLetterWrap.classList.add('show');
+      });
+
+      loveLetterNextBtn.addEventListener('click', () => {
+        loveEnvelopeScreen.classList.add('hidden');
+        wishesScreen.classList.add('active');
+      });
+
+      let wishCount = 5;
+
+      makeWishBtn.addEventListener('click', () => {
+        addWishBox.classList.add('show');
+        addWishInput.focus();
+      });
+
+      cancelWishBtn.addEventListener('click', () => {
+        addWishBox.classList.remove('show');
+        addWishInput.value = '';
+      });
+
+      saveWishBtn.addEventListener('click', () => {
+        const text = addWishInput.value.trim();
+        if (!text) return;
+        wishCount++;
+        const card = document.createElement('div');
+        card.className = 'wish-card custom-wish';
+        card.innerHTML =
+          '<span class="wish-badge">' + wishCount + '</span>' +
+          '<div class="wish-content">' +
+          '<div class="wish-item-title">Our New Wish ♡</div>' +
+          '<p></p>' +
+          '</div>';
+        card.querySelector('p').textContent = text;
+        wishesScroll.insertBefore(card, wishClosingCard);
+        addWishInput.value = '';
+        addWishBox.classList.remove('show');
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      // === EPIC Fullscreen Canvas Petasan (Rockets + Heart Bursts + Trails) + Hearts + Glitter ===
+      let fxRaf = null;
+      let fxTimer = null;
+      let fxActive = false;
+      let fxFinale = false;
+      const fxCtx = fxCanvas.getContext('2d');
+      let fxW = 0, fxH = 0;
+      let rockets = [];
+      let sparks = [];
+      let hearts = [];
+      let bokeh = [];
+      let glitters = [];
+      let shockwaves = [];
+      const isMobile = window.innerWidth < 640;
+
+      const FW_PALETTES = [
+        ['#ffd700', '#ffea80', '#fff7cc', '#ffae00'],
+        ['#ff4d8d', '#ff85b3', '#ffc2d9', '#ffffff'],
+        ['#ff6b6b', '#ff9f43', '#ffd166', '#fff2b2'],
+        ['#f472b6', '#fb7185', '#fde047', '#ffffff'],
+      ];
+
+      function resizeFx() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        fxW = window.innerWidth;
+        fxH = window.innerHeight;
+        fxCanvas.width = fxW * dpr;
+        fxCanvas.height = fxH * dpr;
+        fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', () => {
+        if (fxActive) resizeFx();
+      });
+
+      function drawHeartShape(ctx, x, y, size, rot, color, alpha, glow) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.fillStyle = color;
+        if (glow) {
+          ctx.shadowColor = color;
+          ctx.shadowBlur = glow;
+        }
+        ctx.beginPath();
+        ctx.moveTo(0, size * 0.35);
+        ctx.bezierCurveTo(-size * 0.5, -size * 0.25, -size, size * 0.15, 0, size);
+        ctx.bezierCurveTo(size, size * 0.15, size * 0.5, -size * 0.25, 0, size * 0.35);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function spawnRocket(targetX, targetY) {
+        const startX = targetX !== undefined ? targetX + (Math.random() - 0.5) * 80 : fxW * (0.1 + Math.random() * 0.8);
+        const goalX = targetX !== undefined ? targetX : startX + (Math.random() - 0.5) * 90;
+        const goalY = targetY !== undefined ? targetY : fxH * (0.14 + Math.random() * 0.36);
+        const pal = FW_PALETTES[Math.floor(Math.random() * FW_PALETTES.length)];
+        const frames = 28 + Math.random() * 14;
+        rockets.push({
+          x: startX,
+          y: fxH + 10,
+          px: startX,
+          py: fxH + 10,
+          vx: (goalX - startX) / frames,
+          vy: (goalY - (fxH + 10)) / frames,
+          goalY,
+          color: pal[0],
+          pal,
+          life: frames,
+          heartBurst: Math.random() < 0.42,
+        });
+      }
+
+      function spawnFireworkBurst(x, y, count, pal) {
+        const palette = pal || FW_PALETTES[Math.floor(Math.random() * FW_PALETTES.length)];
+        const n = count || (isMobile ? 28 : 42);
+        // Clean symmetrical circular ring burst
+        for (let i = 0; i < n; i++) {
+          const angle = (Math.PI * 2 * i) / n;
+          const speed = isMobile ? 3.2 : 4.2;
+          sparks.push({
+            x, y, px: x, py: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 2.2,
+            color: palette[i % palette.length],
+            alpha: 0.9,
+            decay: 0.015,
+            gravity: 0.028,
+            heart: false,
+            crackle: false,
+          });
+        }
+        shockwaves.push({ x, y, r: 8, alpha: 0.28, speed: 3.6, color: palette[0] });
+      }
+
+      function spawnHeartFirework(x, y, scale, pal) {
+        const palette = pal || ['#ff758f', '#ff99b8', '#ffd166'];
+        const steps = isMobile ? 26 : 36;
+        const sc = scale || (isMobile ? 0.2 : 0.26);
+        for (let i = 0; i < steps; i++) {
+          const t = (Math.PI * 2 * i) / steps;
+          const hx = 16 * Math.pow(Math.sin(t), 3);
+          const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+          sparks.push({
+            x, y, px: x, py: y,
+            vx: hx * sc,
+            vy: hy * sc,
+            size: 5,
+            rot: 0,
+            color: palette[i % palette.length],
+            alpha: 0.88,
+            decay: 0.012,
+            gravity: 0.016,
+            heart: true,
+          });
+        }
+      }
+
+      function spawnHeartExplosion(x, y) {
+        const colors = ['#ff758f', '#ff99b8', '#ffd166', '#ffea80'];
+        const total = isMobile ? 24 : 36;
+        for (let i = 0; i < total; i++) {
+          const angle = (Math.PI * 2 * i) / total;
+          const speed = (i % 2 === 0 ? 1 : 0.68) * (isMobile ? 4.2 : 5.4);
+          sparks.push({
+            x, y, px: x, py: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.5,
+            size: 8 + (i % 2) * 3,
+            rot: 0,
+            color: colors[i % colors.length],
+            alpha: 0.9,
+            decay: 0.011,
+            gravity: 0.02,
+            heart: true,
+          });
+        }
+        shockwaves.push({ x, y, r: 10, alpha: 0.55, speed: 5.2, color: '#ff99b8' });
+      }
+
+      function initAmbientParticles() {
+        hearts = [];
+        bokeh = [];
+        glitters = [];
+        const heartColors = ['#ff85b3', '#ffb3c6', '#ffd166'];
+        const hCount = isMobile ? 16 : 24;
+        for (let i = 0; i < hCount; i++) {
+          hearts.push({
+            x: Math.random() * fxW,
+            y: Math.random() * fxH,
+            size: 8 + Math.random() * 10,
+            vy: 0.4 + Math.random() * 0.55,
+            swayAmp: 0.3 + Math.random() * 0.45,
+            swayFreq: 0.01 + Math.random() * 0.012,
+            phase: Math.random() * Math.PI * 2,
+            rot: (Math.random() - 0.5) * 0.2,
+            color: heartColors[i % heartColors.length],
+            alpha: 0.28 + Math.random() * 0.24,
+          });
+        }
+        const bCount = isMobile ? 7 : 12;
+        for (let i = 0; i < bCount; i++) {
+          bokeh.push({
+            x: Math.random() * fxW,
+            y: Math.random() * fxH,
+            r: 22 + Math.random() * 34,
+            vx: (Math.random() - 0.5) * 0.16,
+            vy: -0.1 - Math.random() * 0.16,
+            alpha: 0.06 + Math.random() * 0.08,
+            color: i % 2 === 0 ? '#ffe169' : '#ffb3c6',
+          });
+        }
+        const gCount = isMobile ? 14 : 24;
+        for (let i = 0; i < gCount; i++) {
+          glitters.push({
+            x: Math.random() * fxW,
+            y: Math.random() * fxH,
+            r: 1.2 + Math.random() * 1.4,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.025 + Math.random() * 0.025,
+            color: i % 2 === 0 ? '#fff6b3' : '#ffd6e0',
+          });
+        }
+      }
+
+      function loopFx() {
+        if (!fxActive) return;
+        fxCtx.clearRect(0, 0, fxW, fxH);
+
+        // Bokeh depth layer
+        for (let i = 0; i < bokeh.length; i++) {
+          const b = bokeh[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          if (b.y + b.r < 0) { b.y = fxH + b.r; b.x = Math.random() * fxW; }
+          fxCtx.save();
+          fxCtx.globalAlpha = b.alpha;
+          fxCtx.fillStyle = b.color;
+          fxCtx.beginPath();
+          fxCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.restore();
+        }
+
+        // Twinkling glitter stars
+        for (let i = 0; i < glitters.length; i++) {
+          const g = glitters[i];
+          g.phase += g.speed;
+          const a = 0.25 + 0.75 * Math.abs(Math.sin(g.phase));
+          fxCtx.save();
+          fxCtx.globalAlpha = a;
+          fxCtx.fillStyle = g.color;
+          fxCtx.shadowColor = '#ffd166';
+          fxCtx.shadowBlur = 8;
+          fxCtx.beginPath();
+          fxCtx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.restore();
+        }
+
+        // Rising petasan rockets with glowing tails
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.px = r.x;
+          r.py = r.y;
+          r.x += r.vx;
+          r.y += r.vy;
+          r.life--;
+
+          fxCtx.save();
+          fxCtx.strokeStyle = r.color;
+          fxCtx.lineWidth = 3;
+          fxCtx.shadowColor = r.color;
+          fxCtx.shadowBlur = 12;
+          fxCtx.beginPath();
+          fxCtx.moveTo(r.px, r.py);
+          fxCtx.lineTo(r.x, r.y);
+          fxCtx.stroke();
+          fxCtx.fillStyle = '#ffffff';
+          fxCtx.beginPath();
+          fxCtx.arc(r.x, r.y, 2.6, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.restore();
+
+          if (r.life <= 0 || r.y <= r.goalY) {
+            if (r.heartBurst) {
+              spawnHeartFirework(r.x, r.y, isMobile ? 0.24 : 0.34, r.pal);
+            } else {
+              spawnFireworkBurst(r.x, r.y, isMobile ? 65 : 110, r.pal);
+            }
+            rockets.splice(i, 1);
+          }
+        }
+
+        // Shockwave rings
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const sw = shockwaves[i];
+          sw.r += sw.speed;
+          sw.alpha -= 0.018;
+          if (sw.alpha <= 0) { shockwaves.splice(i, 1); continue; }
+          fxCtx.save();
+          fxCtx.globalAlpha = sw.alpha;
+          fxCtx.strokeStyle = sw.color || '#ff99b8';
+          fxCtx.lineWidth = 3;
+          fxCtx.shadowColor = '#ffd166';
+          fxCtx.shadowBlur = 14;
+          fxCtx.beginPath();
+          fxCtx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          fxCtx.stroke();
+          fxCtx.restore();
+        }
+
+        // Floating glowing hearts upward
+        for (let i = 0; i < hearts.length; i++) {
+          const h = hearts[i];
+          h.phase += h.swayFreq;
+          h.y -= h.vy;
+          h.x += Math.sin(h.phase) * h.swayAmp;
+          if (h.y + h.size < -12) {
+            h.y = fxH + h.size + Math.random() * 24;
+            h.x = Math.random() * fxW;
+          }
+          drawHeartShape(fxCtx, h.x, h.y, h.size, h.rot + Math.sin(h.phase) * 0.14, h.color, h.alpha, 12);
+        }
+
+        // Fireworks spark streaks & heart bursts
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const p = sparks[i];
+          p.px = p.x;
+          p.py = p.y;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.984;
+          p.vy = p.vy * 0.984 + p.gravity;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) { sparks.splice(i, 1); continue; }
+
+          if (p.heart) {
+            drawHeartShape(fxCtx, p.x, p.y, p.size, p.rot || 0, p.color, p.alpha, 12);
+          } else {
+            const flicker = p.crackle && Math.random() < 0.35 ? 0.3 : 1;
+            fxCtx.save();
+            fxCtx.globalAlpha = p.alpha * flicker;
+            fxCtx.strokeStyle = p.color;
+            fxCtx.lineWidth = p.size;
+            fxCtx.lineCap = 'round';
+            fxCtx.shadowColor = p.color;
+            fxCtx.shadowBlur = 10;
+            fxCtx.beginPath();
+            fxCtx.moveTo(p.px, p.py);
+            fxCtx.lineTo(p.x, p.y);
+            fxCtx.stroke();
+            fxCtx.restore();
+          }
+        }
+
+        fxRaf = requestAnimationFrame(loopFx);
+      }
+
+      function startFireworksAndHearts() {
+        fxActive = true;
+        fxFinale = false;
+        fxCanvas.classList.add('active');
+        resizeFx();
+        initAmbientParticles();
+        rockets = [];
+        sparks = [];
+        shockwaves = [];
+
+        // Clean symmetrical opening pair
+        spawnRocket(fxW * 0.22, fxH * 0.26);
+        spawnRocket(fxW * 0.78, fxH * 0.26);
+
+        clearInterval(fxTimer);
+        let sideToggle = false;
+        fxTimer = setInterval(() => {
+          if (!fxActive) return;
+          sideToggle = !sideToggle;
+          const tx = sideToggle ? fxW * (0.14 + Math.random() * 0.22) : fxW * (0.64 + Math.random() * 0.22);
+          const ty = fxH * (0.16 + Math.random() * 0.28);
+          spawnRocket(tx, ty);
+        }, isMobile ? 1500 : 1200);
+
+        cancelAnimationFrame(fxRaf);
+        loopFx();
+      }
+
+      function stopFireworksAndHearts() {
+        fxActive = false;
+        fxFinale = false;
+        clearInterval(fxTimer);
+        cancelAnimationFrame(fxRaf);
+        rockets = [];
+        sparks = [];
+        hearts = [];
+        bokeh = [];
+        glitters = [];
+        shockwaves = [];
+        fxCtx.clearRect(0, 0, fxW, fxH);
+        fxCanvas.classList.remove('active');
+      }
+
+      wishesNextBtn.addEventListener('click', () => {
+        wishesScreen.classList.add('hidden');
+        hugScreen.classList.add('active');
+        startFireworksAndHearts();
+      });
+
+      hugBtn.addEventListener('click', () => {
+        fxFinale = true;
+        hugIcon.style.display = 'none';
+        hugPairWrap.classList.add('show');
+        hugMessage.textContent = 'Sending you the biggest hug from your girl! 🫂';
+        hugMessage.classList.remove('glow-reveal');
+        void hugMessage.offsetWidth;
+        hugMessage.classList.add('glow-reveal');
+        hugBtn.style.display = 'none';
+        replayHugBtn.style.display = 'inline-block';
+
+        // Smooth, balanced celebration burst
+        spawnHeartExplosion(fxW * 0.5, fxH * 0.44);
+        setTimeout(() => {
+          if (!fxActive) return;
+          spawnHeartFirework(fxW * 0.22, fxH * 0.26);
+          spawnHeartFirework(fxW * 0.78, fxH * 0.26);
+        }, 380);
+      });
+
+      function resetAll() {
+        enteredPin = '';
+        noClicks = 0;
+        btnYes.style.transform = '';
+        btnNo.style.transform = '';
+        questionNote.textContent = '';
+        confettiLayer.innerHTML = '';
+        renderIndicator();
+
+        unlockedScreen.classList.remove('active', 'hidden');
+        quizScreen.classList.remove('active', 'hidden');
+        quizFeedback.textContent = '';
+        quizNextBtn.classList.remove('show');
+        quizOptions.querySelectorAll('.quiz-opt').forEach((b) => b.classList.remove('wrong', 'correct'));
+        loveEnvelopeScreen.classList.remove('active', 'hidden');
+        envelopeBox.style.display = '';
+        loveLetterWrap.classList.remove('show');
+        wishesScreen.classList.remove('active', 'hidden');
+        addWishBox.classList.remove('show');
+        addWishInput.value = '';
+        wishesScroll.querySelectorAll('.custom-wish').forEach((el) => el.remove());
+        wishCount = 5;
+        questionScreen.classList.remove('active', 'hidden');
+        yeayScreen.classList.remove('active', 'hidden');
+        newyearScreen.classList.remove('active', 'hidden');
+        letterScreen.classList.remove('active', 'hidden');
+        cheersScreen.classList.remove('active', 'hidden');
+        finalScreen.classList.remove('active');
+        hugScreen.classList.remove('active');
+        stopFireworksAndHearts();
+        hugIcon.style.display = '';
+        hugIcon.textContent = '🎆';
+        hugIcon.classList.remove('hugging');
+        hugPairWrap.classList.remove('show');
+        hugMessage.classList.remove('glow-reveal');
+        hugMessage.textContent = '';
+        hugBtn.style.display = '';
+        replayHugBtn.style.display = 'none';
+        lockCard.classList.remove('active', 'hidden');
+        introScreen.classList.remove('hidden');
+      }
+
+      replayHugBtn.addEventListener('click', resetAll);
+
+      let noClicks = 0;
+      const noMessages = [
+        'eits jangan pikir-pikir dongg 🥺',
+        'masa iya nggak mau bareng akuu? 🙈',
+        'pencet yang kuning aja yaa hihiii 💛',
+        'gaboleee, harus OF COURSEEEE!! 😆',
+      ];
+
+      btnNo.addEventListener('click', () => {
+        noClicks++;
+        const scaleYes = Math.min(1 + noClicks * 0.08, 1.32);
+        const scaleNo = Math.max(1 - noClicks * 0.08, 0.76);
+        btnYes.style.transform = 'scale(' + scaleYes + ')';
+        btnNo.style.transform = 'scale(' + scaleNo + ')';
+        questionNote.textContent = noMessages[(noClicks - 1) % noMessages.length];
+      });
+
+      btnYes.addEventListener('click', () => {
+        questionScreen.classList.add('hidden');
+        yeayScreen.classList.add('active');
+      });
+
+      openSurpriseBtn.addEventListener('click', () => {
+        yeayScreen.classList.add('hidden');
+        newyearScreen.classList.add('active');
+      });
+
+      nextSurpriseBtn.addEventListener('click', () => {
+        newyearScreen.classList.add('hidden');
+        letterScreen.classList.add('active');
+      });
+
+      letterNextBtn.addEventListener('click', () => {
+        letterScreen.classList.add('hidden');
+        cheersScreen.classList.add('active');
+      });
+
+      lastOneBtn.addEventListener('click', () => {
+        cheersScreen.classList.add('hidden');
+        finalScreen.classList.add('active');
+      });
+
+      replayBtn.addEventListener('click', () => {
+        enteredPin = '';
+        noClicks = 0;
+        btnYes.style.transform = '';
+        btnNo.style.transform = '';
+        questionNote.textContent = '';
+        confettiLayer.innerHTML = '';
+        renderIndicator();
+
+        unlockedScreen.classList.remove('active', 'hidden');
+        quizScreen.classList.remove('active', 'hidden');
+        quizFeedback.textContent = '';
+        quizNextBtn.classList.remove('show');
+        quizOptions.querySelectorAll('.quiz-opt').forEach((b) => b.classList.remove('wrong', 'correct'));
+        loveEnvelopeScreen.classList.remove('active', 'hidden');
+        envelopeBox.style.display = '';
+        loveLetterWrap.classList.remove('show');
+        wishesScreen.classList.remove('active', 'hidden');
+        addWishBox.classList.remove('show');
+        addWishInput.value = '';
+        wishesScroll.querySelectorAll('.custom-wish').forEach((el) => el.remove());
+        wishCount = 5;
+        questionScreen.classList.remove('active', 'hidden');
+        yeayScreen.classList.remove('active', 'hidden');
+        newyearScreen.classList.remove('active', 'hidden');
+        letterScreen.classList.remove('active', 'hidden');
+        cheersScreen.classList.remove('active', 'hidden');
+        finalScreen.classList.remove('active');
+        lockCard.classList.remove('active', 'hidden');
+        introScreen.classList.remove('hidden');
+      });
+
+      renderIndicator();
+    </script>
+  </body>
+</html>
