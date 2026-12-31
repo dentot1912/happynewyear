@@ -1313,9 +1313,55 @@
           font-size: 1.4rem;
         }
       }
+      /* Floating YouTube Music Toggle Button */
+      .music-toggle {
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        z-index: 50;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 2px solid var(--gold-border);
+        background: var(--card-bg);
+        color: var(--gold-main);
+        font-size: 1.15rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 16px rgba(217, 91, 139, 0.2);
+        transition: transform 0.16s ease, background-color 0.16s ease;
+      }
+
+      .music-toggle:hover {
+        transform: scale(1.08);
+        background: var(--key-active);
+      }
+
+      .music-toggle.playing {
+        animation: musicPulse 2s ease-in-out infinite;
+      }
+
+      @keyframes musicPulse {
+        0%, 100% { box-shadow: 0 6px 16px rgba(217, 91, 139, 0.2); }
+        50% { box-shadow: 0 6px 22px rgba(217, 91, 139, 0.45); }
+      }
+
+      #ytPlayerHolder {
+        position: fixed;
+        width: 1px;
+        height: 1px;
+        left: -9999px;
+        top: -9999px;
+        opacity: 0;
+        pointer-events: none;
+      }
     </style>
   </head>
   <body>
+    <button type="button" class="music-toggle" id="musicToggle" aria-label="Putar atau jeda musik" title="Putar / Jeda Musik">🎵</button>
+    <div id="ytPlayerHolder" aria-hidden="true"></div>
     <main class="page">
       <!-- Subtle pastel background decorations -->
       <div class="bg-decor" aria-hidden="true">
@@ -2771,6 +2817,105 @@
       });
 
       renderIndicator();
+    </script>
+    <!-- YouTube IFrame API Backsound (mulai dari detik 48) -->
+    <script>
+      (function () {
+        const VIDEO_ID = '3g3YEsGFs1g';
+        const START_SECONDS = 48;
+        const musicToggle = document.getElementById('musicToggle');
+
+        let ytPlayer = null;
+        let isMusicPlaying = false;
+        let userHasInteracted = false;
+        let playerReady = false;
+
+        function updateMusicUI() {
+          musicToggle.textContent = isMusicPlaying ? '🔊' : '🔇';
+          musicToggle.classList.toggle('playing', isMusicPlaying);
+        }
+
+        function tryPlayMusic() {
+          if (!playerReady || !ytPlayer) return;
+          try {
+            ytPlayer.playVideo();
+          } catch (e) {}
+        }
+
+        window.onYouTubeIframeAPIReady = function () {
+          ytPlayer = new YT.Player('ytPlayerHolder', {
+            width: '1',
+            height: '1',
+            videoId: VIDEO_ID,
+            playerVars: {
+              autoplay: 0,
+              controls: 0,
+              disablekb: 1,
+              fs: 0,
+              modestbranding: 1,
+              playsinline: 1,
+              start: START_SECONDS,
+              rel: 0,
+            },
+            events: {
+              onReady: function () {
+                playerReady = true;
+                if (userHasInteracted) {
+                  ytPlayer.seekTo(START_SECONDS, true);
+                  tryPlayMusic();
+                }
+              },
+              onStateChange: function (event) {
+                if (event.data === YT.PlayerState.PLAYING) {
+                  isMusicPlaying = true;
+                  updateMusicUI();
+                } else if (event.data === YT.PlayerState.PAUSED) {
+                  isMusicPlaying = false;
+                  updateMusicUI();
+                } else if (event.data === YT.PlayerState.ENDED) {
+                  // Ulang kembali dari detik 48
+                  ytPlayer.seekTo(START_SECONDS, true);
+                  ytPlayer.playVideo();
+                }
+              },
+            },
+          });
+        };
+
+        // Load YouTube IFrame API script
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+
+        // Auto-start musik dari detik 48 saat klik pertama di halaman
+        function onFirstInteraction(e) {
+          if (e.target.closest('#musicToggle')) return;
+          userHasInteracted = true;
+          if (playerReady && ytPlayer && !isMusicPlaying) {
+            ytPlayer.seekTo(START_SECONDS, true);
+            tryPlayMusic();
+          }
+          document.removeEventListener('click', onFirstInteraction);
+          document.removeEventListener('touchstart', onFirstInteraction);
+        }
+
+        document.addEventListener('click', onFirstInteraction, { passive: true });
+        document.addEventListener('touchstart', onFirstInteraction, { passive: true });
+
+        // Tombol Play/Pause musik di pojok kanan atas
+        musicToggle.addEventListener('click', () => {
+          userHasInteracted = true;
+          if (!playerReady || !ytPlayer) return;
+          if (isMusicPlaying) {
+            ytPlayer.pauseVideo();
+          } else {
+            if (ytPlayer.getCurrentTime && ytPlayer.getCurrentTime() < START_SECONDS) {
+              ytPlayer.seekTo(START_SECONDS, true);
+            }
+            ytPlayer.playVideo();
+          }
+        });
+      })();
     </script>
   </body>
 </html>
